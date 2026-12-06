@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bear Creek – 시안 비교</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        background: #1b1f24;
+        font-family: "Noto Sans KR", sans-serif;
+      }
+      .quick {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 1000;
+        font-size: 14px;
+        color: #cfd6de;
+      }
+      .quick-btn {
+        width: 48px;
+        height: 48px;
+        border: 0;
+        border-radius: 50%;
+        background: #c99262;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        opacity: 0.85;
+      }
+      .quick-btn:hover,
+      .quick.open .quick-btn {
+        opacity: 1;
+      }
+      .panel {
+        position: absolute;
+        right: 0;
+        bottom: 60px;
+        display: none;
+        flex-direction: column;
+        gap: 10px;
+        width: 280px;
+        padding: 14px;
+        border-radius: 8px;
+        background: #111418;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      }
+      .quick.open .panel {
+        display: flex;
+      }
+      .panel label {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 12px;
+      }
+      .panel select,
+      .panel button {
+        padding: 6px 10px;
+        border: 1px solid #3a424c;
+        border-radius: 4px;
+        background: #1b1f24;
+        color: #cfd6de;
+        cursor: pointer;
+        font: inherit;
+      }
+      .panel .modes {
+        display: flex;
+        gap: 6px;
+      }
+      .panel .modes button {
+        flex: 1;
+      }
+      .panel .modes button.on {
+        background: #c99262;
+        border-color: #c99262;
+        color: #fff;
+      }
+      .view {
+        display: flex;
+        gap: 4px;
+        height: 100%;
+      }
+      .view iframe {
+        flex: 1;
+        border: 0;
+        background: #fff;
+      }
+      .view.single #fB {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="quick" id="quick">
+      <div class="panel">
+        <label>
+          왼쪽
+          <select id="selA">
+            <option value="frame01">frame01 (메인)_기존</option>
+            <option value="frame02">frame02 (메인)_1600</option>
+            <option value="frame03" selected>frame03 (예약)_기존</option>
+            <option value="frame04">frame04 (예약)_1600</option>
+            <option value="frame05">frame05 (개인정보 · 기존 팝업)</option>
+            <option value="frame06">frame06 (개인정보 · 개선 후)</option>
+            <option value="frame07">frame07 (메인)_이미지 슬라이드</option>
+            <option value="frame08">frame08 (메인)_기본 슬라이드 배너</option>
+            <option value="frame09">frame09 (메인)_배경 영상</option>
+            <option value="frame10">frame10 (메인)_배경 저녁 영상</option>
+          </select>
+        </label>
+        <label>
+          오른쪽
+          <select id="selB">
+            <option value="frame01">frame01 (메인)_기존</option>
+            <option value="frame02">frame02 (메인)_1600</option>
+            <option value="frame03" selected>frame03 (예약)_기존</option>
+            <option value="frame04">frame04 (예약)_1600</option>
+            <option value="frame05">frame05 (개인정보 · 기존 팝업)</option>
+            <option value="frame06">frame06 (개인정보 · 개선 후)</option>
+            <option value="frame07">frame07 (메인)_이미지 슬라이드</option>
+            <option value="frame08">frame08 (메인)_기본 슬라이드 배너</option>
+            <option value="frame09">frame09 (메인)_배경 영상</option>
+            <option value="frame10">frame10 (메인)_배경 저녁 영상</option>
+          </select>
+        </label>
+        <div class="modes">
+          <button type="button" data-mode="both" class="on">비교</button>
+          <button type="button" data-mode="single">왼쪽</button>
+        </div>
+      </div>
+      <button type="button" class="quick-btn" title="시안 비교" aria-label="시안 비교">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
+        </svg>
+      </button>
+    </div>
+    <div class="view">
+      <iframe id="fA" src="frame01.html" title="왼쪽 시안"></iframe>
+      <iframe id="fB" src="frame02.html" title="오른쪽 시안"></iframe>
+    </div>
+    <script>
+      var view = document.querySelector(".view");
+      var fA = document.getElementById("fA"),
+        fB = document.getElementById("fB");
+      var frames = [fA, fB];
+
+      document.getElementById("selA").addEventListener("change", function () {
+        fA.src = this.value + ".html";
+      });
+      document.getElementById("selB").addEventListener("change", function () {
+        fB.src = this.value + ".html";
+      });
+
+      // 처음 열 때 iframe을 선택값과 맞춤
+      fA.src = document.getElementById("selA").value + ".html";
+      fB.src = document.getElementById("selB").value + ".html";
+
+      // 퀵버튼으로 패널 열기/닫기
+      var quick = document.getElementById("quick");
+      quick.querySelector(".quick-btn").addEventListener("click", function (e) {
+        e.stopPropagation();
+        quick.classList.toggle("open");
+      });
+      document.addEventListener("click", function (e) {
+        if (!quick.contains(e.target)) quick.classList.remove("open");
+      });
+      // iframe 안을 클릭하면 부모 창의 포커스가 빠지므로 그때도 닫음
+      window.addEventListener("blur", function () {
+        quick.classList.remove("open");
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") quick.classList.remove("open");
+      });
+
+      var btns = document.querySelectorAll(".panel .modes button");
+      btns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          btns.forEach(function (x) {
+            x.classList.toggle("on", x === b);
+          });
+          view.classList.toggle("single", b.dataset.mode === "single");
+        });
+      });
+
+      // 스크롤 동기화 (같은 비율 위치로)
+      var syncing = false;
+      frames.forEach(function (fr) {
+        fr.addEventListener("load", function () {
+          fr.contentWindow.addEventListener("scroll", function () {
+            if (syncing) return;
+            syncing = true;
+            var src = fr.contentWindow,
+              se = src.document.documentElement;
+            var r = src.scrollY / Math.max(1, se.scrollHeight - se.clientHeight);
+            frames.forEach(function (o) {
+              if (o === fr || !o.contentWindow) return;
+              var oe = o.contentWindow.document.documentElement;
+              o.contentWindow.scrollTo(0, r * (oe.scrollHeight - oe.clientHeight));
+            });
+            requestAnimationFrame(function () {
+              syncing = false;
+            });
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

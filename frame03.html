@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bear Creek – frame03</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/sub.css">
+</head>
+<body>
+<div class="page v2 w1000">
+
+  <!-- HEADER : frame03 (공지사항 메뉴 대신 로그인/회원가입 박스) -->
+  <header class="header">
+    <button type="button" class="btn-menu" aria-label="전체메뉴"></button>
+    <h1 class="logo"><a href="#"><img src="img/logo.png" alt="BEAR CREEK GOLF CLUB"></a></h1>
+    <nav>
+      <ul class="gnb">
+        <li><a href="#">베어크리크 포천</a></li>
+        <li><a href="#">베어크리크 춘천</a></li>
+        <li><a href="#">예약</a></li>
+        <li><a href="#">고객라운지</a></li>
+        <li class="util">
+          <a href="#">로그인</a>
+          <a href="#">회원가입</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <!-- SUB VISUAL -->
+  <div class="sub-visual"></div>
+
+  <!-- CONTENTS -->
+  <div class="sub-box">
+    <p class="location">Home<img src="img/bc_arrow.svg" alt="">예약</p>
+    <h2 class="sub-tit">예약하기</h2>
+
+    <div class="tab-wrap">
+      <button type="button" class="arr prev" aria-label="이전 메뉴"></button>
+      <ul class="tabs">
+        <li class="on"><a href="#">예약하기</a></li>
+        <li><a href="#">예약조회 / 변경</a></li>
+        <li><a href="#">예약 및 이용안내</a></li>
+        <li><a href="#">베어크리크 멤버십</a></li>
+        <li><a href="#">연단체 / 단체예약</a></li>
+        <li><a href="#">이용요금</a></li>
+        <li><a href="#">조인게시판</a></li>
+      </ul>
+      <button type="button" class="arr next" aria-label="다음 메뉴"></button>
+    </div>
+
+    <div class="rsv">
+      <!-- 1. 골프장 선택 -->
+      <section class="sec-club">
+        <h3>1. 골프장 선택<em>(필수)</em></h3>
+        <ul class="radio-list">
+          <li><label><input type="radio" name="club" value="pocheon" checked><i></i>베어크리크 포천</label></li>
+          <li><label><input type="radio" name="club" value="chuncheon"><i></i>베어크리크 춘천</label></li>
+        </ul>
+      </section>
+
+      <!-- 2. 날짜 선택 -->
+      <section class="sec-date">
+        <div class="cal-box">
+          <div class="cal-tit">
+            <h3>2. 날짜 선택</h3>
+            <a href="#" class="more">예약신청 일정보기</a>
+          </div>
+          <div class="cal-head">
+            <strong class="ym"><span class="y">2026년</span><span class="m">09월</span></strong>
+            <button type="button" class="next" aria-label="다음 달"></button>
+          </div>
+          <div class="cal-tbl">
+            <table>
+              <caption class="blind">날짜 선택 달력</caption>
+              <thead><tr><th scope="col" class="sun">일</th><th scope="col">월</th><th scope="col">화</th><th scope="col">수</th><th scope="col">목</th><th scope="col">금</th><th scope="col" class="sat">토</th></tr></thead>
+              <tbody>
+              <tr><td></td><td></td><td class="off"><span>1</span></td><td class="off"><span>2</span></td><td class="off"><span>3</span></td><td class="off"><span>4</span></td><td class="off"><span>5</span></td></tr>
+              <tr><td class="off"><span>6</span></td><td class="off"><span>7</span></td><td class="off"><span>8</span></td><td class="off"><span>9</span></td><td class="off"><span>10</span></td><td class="off"><span>11</span></td><td class="off"><span>12</span></td></tr>
+              <tr><td class="off"><span>13</span></td><td class="off"><span>14</span></td><td class="off"><span>15</span></td><td class="off"><span>16</span></td><td class="off"><span>17</span></td><td class="off"><span>18</span></td><td class="off"><span>19</span></td></tr>
+              <tr><td class="off"><span>20</span></td><td class="off"><span>21</span></td><td class="off"><span>22</span></td><td class="off"><span>23</span></td><td class="off"><span>24</span></td><td class="off"><span>25</span><span>휴장</span></td><td class="off"><span>26</span></td></tr>
+              <tr><td class="off"><span>27</span></td><td class="off"><span>28</span></td><td class="sel"><a href="#"><span>29</span></a></td><td><a href="#"><span>30</span><span>13팀</span></a></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="cal-box next">
+          <div class="cal-head">
+            <button type="button" class="prev" aria-label="이전 달"></button>
+            <strong class="ym"><span class="y">2026년</span><span class="m">10월</span></strong>
+            <button type="button" class="next" aria-label="다음 달"></button>
+          </div>
+          <div class="cal-tbl">
+            <table>
+              <caption class="blind">날짜 선택 달력</caption>
+              <thead><tr><th scope="col" class="sun">일</th><th scope="col">월</th><th scope="col">화</th><th scope="col">수</th><th scope="col">목</th><th scope="col">금</th><th scope="col" class="sat">토</th></tr></thead>
+              <tbody>
+              <tr><td></td><td></td><td></td><td></td><td><a href="#"><span>1</span><span>24팀</span></a></td><td><a href="#"><span>2</span><span>19팀</span></a></td><td class="sun"><a href="#"><span>3</span><span>18팀</span></a></td></tr>
+              <tr><td class="sun"><a href="#"><span>4</span><span>19팀</span></a></td><td class="sun"><a href="#"><span>5</span><span>16팀</span></a></td><td><a href="#"><span>6</span><span>22팀</span></a></td><td><a href="#"><span>7</span><span>10팀</span></a></td><td><a href="#"><span>8</span><span>1팀</span></a></td><td class="done sun"><span>9</span><span>완료</span></td><td class="done sat"><span>10</span><span>완료</span></td></tr>
+              <tr><td class="sun"><a href="#"><span>11</span><span>1팀</span></a></td><td><a href="#"><span>12</span><span>8팀</span></a></td><td><a href="#"><span>13</span><span>6팀</span></a></td><td><a href="#"><span>14</span><span>완료</span></a></td><td><a href="#"><span>15</span><span>2팀</span></a></td><td class="done"><span>16</span><span>완료</span></td><td class="done sat"><span>17</span><span>완료</span></td></tr>
+              <tr><td class="done sun"><span>18</span><span>완료</span></td><td><a href="#"><span>19</span></a></td><td><a href="#"><span>20</span></a></td><td><a href="#"><span>21</span></a></td><td><a href="#"><span>22</span></a></td><td><a href="#"><span>23</span></a></td><td class="sat"><a href="#"><span>24</span></a></td></tr>
+              <tr><td class="sun"><a href="#"><span>25</span></a></td><td><a href="#"><span>26</span></a></td><td><a href="#"><span>27</span></a></td><td><a href="#"><span>28</span></a></td><td><a href="#"><span>29</span></a></td><td><a href="#"><span>30</span></a></td><td class="sat"><a href="#"><span>31</span></a></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 코스 및 시간 선택 -->
+      <section class="sec-time">
+        <h3>3. 코스 및 시간 선택</h3>
+        <p class="guide">- 신입캐디 안내
+  예약 시 <em>'(신입캐디)'</em>로 표기되어 있는 타임은 신입캐디가 배정되는 라운드입니다.
+<em class="indent">* 신입캐디 캐디피는 13 만원 입니다.</em>
+
+- 셀프라운드 안내 (* 베어코스만 해당됩니다.)
+  예약 시 <em>'(셀프라운드)'</em>로 표기되어 있는 타임은 캐디없이 직접 카트를 운전하시고, 라운드하시는 타임입니다.
+<em>* (셀프라운드) 표기가 없는 시간대는 캐디가 동반하는 라운드를 의미합니다.</em></p>
+        <div class="time-tbl">
+          <table>
+            <caption class="blind">코스 및 시간 선택</caption>
+            <colgroup><col class="c"><col class="c"><col class="c"><col class="c"><col class="c"><col></colgroup>
+            <thead><tr><th scope="col">코스</th><th scope="col">시간</th><th scope="col">회원요금</th><th scope="col">일반요금</th><th scope="col">예약신청</th><th scope="col"></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="inner">
+      <ul class="links">
+        <li><a href="#">ABOUT</a></li>
+        <li><a href="#">인터넷 회원 약관</a></li>
+        <li><a href="#">이용약관</a></li>
+        <li><a href="#">개인정보 취급 방침</a></li>
+        <li><a href="#">영상정보처리기기 운영·관리 방침</a></li>
+        <li><a href="#">채용안내</a></li>
+        <li><a href="#">원격제어 요청</a></li>
+        <li><a href="#">주요 연락처 상세보기</a></li>
+      </ul>
+      <address>
+        주소 11124 경기도 포천시 화현면 달인동로 35 베어크리크 골프클럽 | 대표이사 류경호<br>
+        고객센터 1899-0115 | 사업자 등록번호 127-81-27642 | 통신판매신고 제2003-00086<br>
+        © BEAR CREEK GOLF CLUB. All rights reserved.
+      </address>
+    </div>
+  </footer>
+
+</div>
+<script src="js/scale.js"></script>
+</body>
+</html>

@@ -1,0 +1,504 @@
+@charset "utf-8";
+/* =========================================================
+   Bear Creek 메인 – frame01 / frame02 공통 스타일
+   모든 수치는 피그마 1920px 기준 그대로 px로 작성.
+   화면 너비에 맞춘 확대/축소는 js/scale.js 가 처리합니다.
+   ========================================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  background: #fff;
+}
+body {
+  font-family: "Noto Sans KR", sans-serif;
+  font-weight: 400;
+  color: #333;
+  overflow-x: hidden;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul,
+ol {
+  list-style: none;
+}
+img {
+  display: block;
+  border: 0;
+}
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+}
+
+/* ---------- 1920 고정 캔버스 ---------- */
+.page {
+  position: relative;
+  width: 1920px;
+  transform-origin: 0 0;
+}
+
+/* =========================================================
+   HEADER (공통 부분)
+   ========================================================= */
+.header {
+  position: relative;
+  z-index: 10;
+  height: 111px;
+  background: #052943;
+}
+.header::after {
+  /* 73px 지점 구분선 */
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 73px;
+  width: 100%;
+  height: 1px;
+  background: #2a3b45;
+}
+.header .btn-menu {
+  position: absolute;
+  top: 0;
+  width: 80px;
+  height: 72px;
+  background: #052943 url(../img/menu.png) no-repeat 25px 25px;
+}
+.header .logo {
+  position: absolute;
+  top: 18px;
+  width: 192px;
+  height: 37px;
+  overflow: hidden;
+}
+.header .logo img {
+  width: 192px;
+  height: 41px;
+}
+
+/* ---------- frame01 헤더 ---------- */
+.v1 .header .btn-menu {
+  left: 152.5px;
+}
+.v1 .header .logo {
+  left: 863.5px;
+} /* 가운데 */
+.v1 .gnb {
+  position: absolute;
+  z-index: 1;
+  left: 359.5px;
+  top: 73px;
+  display: flex;
+  width: 1200px;
+  height: 37px;
+}
+.v1 .gnb li {
+  width: 240px;
+}
+.v1 .gnb a {
+  display: block;
+  padding-top: 1px;
+  font-size: 15px;
+  line-height: 36px;
+  color: #fff;
+  text-align: center;
+}
+.v1 .util {
+  position: absolute;
+  right: 152.5px;
+  top: 28px;
+  display: flex;
+  width: 207px;
+}
+.v1 .util a {
+  position: relative;
+  width: 50%;
+  font-size: 15px;
+  line-height: 18px;
+  color: #fff;
+  text-align: center;
+}
+.v1 .util a + a::before {
+  /* 로그인 | 회원가입 구분선 */
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 1px;
+  height: 10px;
+  background-color: #c99262;
+}
+
+/* ---------- frame02 헤더 ---------- */
+.v2 .header {
+  overflow: hidden;
+}
+.v2 .header .btn-menu {
+  left: 349.5px;
+}
+.v2 .header .logo {
+  left: 853.5px;
+}
+.v2 .gnb {
+  position: absolute;
+  z-index: 1;
+  left: 429.5px;
+  top: 74px;
+  display: flex;
+  height: 37px;
+}
+.v2 .gnb li {
+  width: 208px;
+}
+.v2 .gnb a {
+  display: block;
+  font-size: 15px;
+  line-height: 37px;
+  color: #fff;
+  text-align: center;
+}
+.v2 .gnb .util {
+  display: flex;
+  width: 207px;
+  background: #c99262;
+}
+.v2 .gnb .util a {
+  width: 50%;
+  line-height: 38px;
+}
+
+/* =========================================================
+   MAIN VISUAL
+   ========================================================= */
+.visual {
+  position: relative;
+  width: 1920px;
+  background: url(../img/main_visual.jpg) no-repeat 0 0 / 100% 100%;
+  color: #fff;
+  text-align: center;
+}
+.v1 .visual {
+  height: 800px;
+  margin-top: -1px;
+} /* 110~910 */
+.v2 .visual {
+  height: 670px;
+} /* 111~781 */
+
+.visual .slogan {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.visual .slogan strong {
+  display: block;
+  font-size: 45px;
+  font-weight: 100;
+  line-height: 67.5px;
+  white-space: nowrap;
+}
+.visual .slogan p {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 22.5px;
+  white-space: nowrap;
+}
+.v1 .visual .slogan {
+  top: 319px;
+}
+.v2 .visual .slogan {
+  top: 262px;
+}
+
+.visual .weather {
+  position: absolute;
+  left: 0;
+  display: flex;
+  width: 100%;
+  padding-left: 818.3px; /* 디자인 좌표 그대로 */
+}
+.v1 .visual .weather {
+  top: 700px;
+}
+.v2 .visual .weather {
+  top: 586.25px;
+}
+.visual .weather li {
+  width: 80px;
+}
+.visual .weather li + li {
+  margin-left: 14.2px;
+}
+.visual .weather a {
+  display: block;
+}
+.visual .weather img {
+  width: 40px;
+  height: 36.09px;
+  margin: 0 auto 9.5px;
+}
+.visual .weather span {
+  display: block;
+  font-size: 15px;
+  line-height: 22.5px;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   공지 배너 4개
+   ========================================================= */
+.notice {
+  display: flex;
+  width: 100%;
+  height: 360px;
+  overflow: hidden;
+  background: #0a293b;
+}
+.notice li {
+  position: relative;
+  width: calc(100% / 4);
+  height: 360px;
+}
+
+.notice a {
+  display: block;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  text-align: center;
+}
+.notice li:nth-child(1) a {
+  background-image: url(https://www.bearcreek.co.kr/upload/main_banner_new/Main_20261124165020_off.jpg);
+}
+.notice li:nth-child(2) a {
+  background-image: url(https://www.bearcreek.co.kr/upload/main_banner_new/Main_2026051112389.png);
+}
+.notice li:nth-child(3) a {
+  background-image: url(https://www.bearcreek.co.kr/upload/main_banner_new/Main_20260929162623_off.jpg);
+}
+.notice li:nth-child(4) a {
+  background-image: url(https://www.bearcreek.co.kr/upload/main_banner_new/Main_20260807171036.png);
+}
+.notice strong {
+  display: block;
+  padding-top: 100px;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 35px;
+}
+.notice p {
+  margin-top: 20px;
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================================
+   멤버십 + 레스토랑
+   ========================================================= */
+.cont {
+  display: flex;
+  height: 813px;
+  width: 100%;
+}
+.cont .left {
+  width: calc(100% / 2);
+}
+.cont .right {
+  position: relative;
+  width: calc(100% / 2);
+  background: url(../img/restaurant05.jpg) no-repeat 0 0 / 100% 100%;
+}
+
+/* 멤버십 */
+.membership {
+  position: relative;
+  height: 420px;
+  width: 100%;
+  background: #fff url(../img/membership.jpg) no-repeat 64.33px 96px / 310.2px 260px;
+}
+.membership .txt {
+  position: absolute;
+  left: 476.25px;
+  top: 0;
+  width: 476.75px;
+}
+.membership h2 {
+  position: absolute;
+  top: 81px;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 35px;
+  color: #1a1a1a;
+  white-space: nowrap;
+}
+.membership h2 + em {
+  position: absolute;
+  top: 116px;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.5px;
+  color: #c99262;
+  white-space: nowrap;
+}
+.membership p {
+  position: absolute;
+  top: 170px;
+  font-size: 15px;
+  line-height: 23px;
+  color: #555;
+  white-space: nowrap;
+}
+.membership .btn {
+  position: absolute;
+  top: 279px;
+  width: 150px;
+  height: 36px;
+  background: #eaeaea;
+  font-size: 15px;
+  line-height: 36px;
+  color: #031420;
+  text-align: center;
+}
+
+/* 레스토랑 사진 2장 */
+.gallery {
+  display: flex;
+  width: 100%;
+  height: 393px;
+}
+.gallery img {
+  height: 393px;
+  object-fit: cover;
+}
+.gallery img:first-child {
+  width: 50%;
+}
+.gallery img:last-child {
+  width: 50%;
+}
+
+/* 레스토랑 설명 박스 */
+.restaurant {
+  position: absolute;
+  left: 0.5px;
+  bottom: 0;
+  width: 485px;
+  height: 393px;
+  background: #00263e;
+  color: #fff;
+  text-align: center;
+}
+.restaurant h3 {
+  padding-top: 70px;
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 40px;
+}
+.restaurant p {
+  margin-top: 60px;
+  font-size: 15px;
+  line-height: 30px;
+}
+.restaurant .ctrl {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  width: 120px;
+  height: 60px;
+  background: #000c14;
+}
+.restaurant .ctrl::before {
+  /* 가운데 세로선 */
+  content: "";
+  position: absolute;
+  left: 59.5px;
+  top: 15px;
+  width: 1px;
+  height: 30px;
+  background: url(../img/navdivider.png) no-repeat;
+}
+.restaurant .ctrl button {
+  width: 60px;
+  height: 60px;
+  background-repeat: no-repeat;
+  background-position: 23px 17.5px;
+  background-size: 14px 25px;
+}
+.restaurant .ctrl .prev {
+  background-image: url(../img/prev.png);
+}
+.restaurant .ctrl .next {
+  background-image: url(../img/next.png);
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.footer {
+  position: relative;
+  height: 156px;
+  background: #f1f2f3;
+}
+.footer::before {
+  /* 좌측 상단 1px 라인 이미지 */
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 40px;
+  background: url(../img/bottomline.png) no-repeat;
+}
+.footer .inner {
+  margin: 0 192.5px 0 177.5px;
+}
+.footer .links {
+  display: flex;
+  justify-content: center;
+  height: 40px;
+  padding-top: 6px;
+}
+.footer .links li {
+  position: relative;
+  padding: 0 23px;
+}
+.footer .links li:first-child {
+  padding-left: 10px;
+}
+.footer .links li + li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 1px;
+  height: 14px;
+  background: url(../img/footsep.png) no-repeat;
+}
+.footer .links a {
+  font-size: 14px;
+  line-height: 28px;
+  color: #959596;
+  white-space: nowrap;
+}
+.footer address {
+  margin-top: 25px;
+  font-style: normal;
+  font-size: 15px;
+  line-height: 22px;
+  color: #222;
+  text-align: center;
+  white-space: nowrap;
+}

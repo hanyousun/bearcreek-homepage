@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bear Creek – frame09</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- 메인 비주얼 배경 영상 -->
+    <style type="text/css">
+      .visual {
+        overflow: hidden;
+        background: #000;
+      }
+      .visual .slogan,
+      .visual .weather {
+        z-index: 3;
+      }
+      /* 날씨: 디자인 좌표(818.3px) 대신 가로 정중앙 정렬 */
+      .visual .weather {
+        justify-content: center;
+        padding-left: 0;
+      }
+
+      .mv-video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+      }
+
+      /* 슬로건: 영상 초반에만 노출, 서서히 사라짐 */
+      .visual .slogan {
+        transition: opacity 1s ease;
+        -webkit-transition: opacity 1s ease;
+      }
+      .visual .slogan.is-hide {
+        opacity: 0;
+      }
+    </style>
+    <!-- <script type="text/javascript">
+      (function () {
+        var SHOW_SEC = 4; // 슬로건 노출 시간(초) - 영상 시작 기준
+
+        function init() {
+          var video = document.getElementById("mvVideo");
+          var slogan = document.querySelector(".visual .slogan");
+          if (!video || !slogan) return;
+
+          // 영상 재생 위치를 보고 0~4초 구간에서만 표시 (반복될 때마다 다시 표시)
+          video.addEventListener("timeupdate", function () {
+            slogan.classList.toggle("is-hide", video.currentTime >= SHOW_SEC);
+          });
+        }
+
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+        else init();
+      })();
+    </script> -->
+  </head>
+  <body>
+    <div class="page v2">
+      <!-- HEADER : frame01 (공지사항 메뉴 대신 로그인/회원가입 박스) -->
+      <header class="header">
+        <button type="button" class="btn-menu" aria-label="전체메뉴"></button>
+        <h1 class="logo">
+          <a href="#"><img src="img/logo.png" alt="BEAR CREEK GOLF CLUB" /></a>
+        </h1>
+        <nav>
+          <ul class="gnb">
+            <li><a href="#">베어크리크 포천</a></li>
+            <li><a href="#">베어크리크 춘천</a></li>
+            <li><a href="#">예약</a></li>
+            <li><a href="#">고객라운지</a></li>
+            <li class="util">
+              <a href="#">로그인</a>
+              <a href="#">회원가입</a>
+            </li>
+          </ul>
+        </nav>
+      </header>
+
+      <!-- MAIN VISUAL -->
+      <section class="visual">
+        <!-- 소리 없이 자동 재생 + 반복 (muted 가 있어야 브라우저 자동재생 허용) -->
+        <video class="mv-video" id="mvVideo" autoplay muted loop playsinline preload="auto" poster="https://www.bearcreek.co.kr/images/main/Main_PC_260915.jpg">
+          <source src="video/포천+춘천_1080p.mp4" type="video/mp4" />
+        </video>
+        <div class="slogan">
+          <strong>SPECIAL EXPERIENCE</strong>
+          <p>Bear Creek Offers The Most Natural and Beautiful Experience</p>
+        </div>
+        <ul class="weather">
+          <li>
+            <a href="#">
+              <img src="img/clear.png" alt="" />
+              <span>포천 13.2℃</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <img src="img/webcam.png" alt="" />
+              <span>Webcam</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <img src="img/clear.png" alt="" />
+              <span>춘천 13.9℃</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 공지 배너 -->
+      <ul class="notice">
+        <li>
+          <a href="#">
+            <strong>
+              베어크리크 춘천
+              <br />
+              2026 스타브랜드 대상 수상
+            </strong>
+            <p>
+              매일경제 주최 2026 스타브랜드 대상
+              <br />
+              퍼블릭 골프클럽 부문에 베어크리크 춘천이
+              <br />
+              6년 연속 대상을 수상하였습니다.
+            </p>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <strong>
+              베어크리크 포천, 춘천
+              <br />
+              동계 라운드 안전 및 화재 예방 안내
+            </strong>
+            <p>
+              고객님의 안전하고 즐거운 라운드를 위하여
+              <br />
+              동절기 사고 예방 및 화재 주의사항을 안내해 드립니다.
+              <br />
+              라운드 전 안전수칙을 반드시 확인하시어
+              <br />
+              따뜻하고 안전한 플레이를 즐기시기 바랍니다.
+            </p>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <strong>
+              베어크리크 포천
+              <br />
+              크리크코스를 새롭게 단장합니다.
+            </strong>
+            <p>
+              코스 리뉴얼로 인하여 2026년 11월 16일(월)부터
+              <br />
+              크리크코스 운영이 중단되오니
+              <br />
+              이용에 참고해 주시기 바랍니다.
+              <br />
+              &nbsp;
+              <br />
+              (2027. 06. 오픈 예정)
+            </p>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <strong>
+              베어크리크 2023년도
+              <br />
+              적립분 마일리지 소멸 안내
+            </strong>
+            <p>
+              2023년도 적립된 마일리지가
+              <br />
+              베어크리크 인터넷 회원 약관에 따라
+              <br />
+              2026년 12월 31일 24시 이후
+              <br />
+              일괄 소멸됩니다.
+            </p>
+          </a>
+        </li>
+      </ul>
+
+      <!-- 멤버십 + 레스토랑 -->
+      <section class="cont">
+        <div class="left">
+          <div class="membership">
+            <div class="txt">
+              <h2>베어크리크 멤버십</h2>
+              <em>Bear Creek Membership</em>
+              <p>
+                베어크리크 멤버십에 가입하시면 온라인 예약,
+                <br />
+                마일리지 적립 등 다양한 서비스를 이용하실 수 있습니다.
+                <br />
+                멤버십 회원을 위한 MVP 클럽, 생일할인 등
+                <br />
+                다양한 혜택으로 찾아뵙겠습니다.
+              </p>
+              <a href="#" class="btn">혜택 상세보기</a>
+            </div>
+          </div>
+          <div class="gallery">
+            <img src="img/restaurant02.jpg" alt="레스토랑 전경" />
+            <img src="img/restaurant03.jpg" alt="연회장" />
+          </div>
+        </div>
+        <div class="right">
+          <div class="restaurant">
+            <h3>레스토랑</h3>
+            <p>
+              신선한 재료, 정성스런 요리가 함께하는
+              <br />
+              품위있는 공간에서의 행복한 시간을
+              <br />
+              느끼실 수 있습니다.
+            </p>
+            <div class="ctrl">
+              <button type="button" class="prev" aria-label="이전"></button>
+              <button type="button" class="next" aria-label="다음"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <div class="inner">
+          <ul class="links">
+            <li><a href="#">ABOUT</a></li>
+            <li><a href="#">인터넷 회원 약관</a></li>
+            <li><a href="#">이용약관</a></li>
+            <li><a href="#">개인정보 취급 방침</a></li>
+            <li><a href="#">영상정보처리기기 운영·관리 방침</a></li>
+            <li><a href="#">채용안내</a></li>
+            <li><a href="#">원격제어 요청</a></li>
+            <li><a href="#">주요 연락처 상세보기</a></li>
+          </ul>
+          <address>
+            주소 11124 경기도 포천시 화현면 달인동로 35 베어크리크 골프클럽 | 대표이사 류경호
+            <br />
+            고객센터 1899-0115 | 사업자 등록번호 127-81-27642 | 통신판매신고 제2003-00086
+            <br />
+            © BEAR CREEK GOLF CLUB. All rights reserved.
+          </address>
+        </div>
+      </footer>
+    </div>
+    <script src="js/scale.js"></script>
+  </body>
+</html>

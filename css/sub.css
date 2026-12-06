@@ -1,0 +1,345 @@
+@charset "utf-8";
+/* =========================================================
+   예약하기 서브페이지 – frame03 / frame04
+   .w1000 : frame03 (콘텐츠 1000px, 흰 박스 1200px)
+   .w1150 : frame04 (콘텐츠 1150px, 흰 박스 1550px)
+   ========================================================= */
+
+.w1000 {
+  --box: 1200px;
+  --inner: 1000px;
+  --cal: 480px;
+}
+.w1150 {
+  --box: 1550px;
+  --inner: 1150px;
+  --cal: 552px;
+}
+
+/* ---------- 서브 비주얼 ---------- */
+.sub-visual {
+  height: 378px;
+  background: #001a2d url(../img/sub_visual.jpg) no-repeat -3px 0 / 1938px 378px;
+}
+
+/* ---------- 흰 콘텐츠 박스 ---------- */
+.sub-box {
+  position: relative;
+  width: var(--box);
+  height: 1807px;
+  margin: -159px auto 0; /* 비주얼 위로 겹침 (330px 지점) */
+  background: #fff;
+}
+
+/* 로케이션 */
+.location {
+  position: absolute;
+  right: 0;
+  top: -35px;
+  display: flex;
+  align-items: center;
+  height: 19px;
+  font-size: 13px;
+  color: #fff;
+}
+.location img {
+  width: 5px;
+  height: 9px;
+  margin: 0 10px;
+}
+
+/* 페이지 타이틀 */
+.sub-tit {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50px;
+  height: 66px;
+  padding-top: 16px;
+  background: url(../img/title_bar.png) no-repeat center top;
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 50px;
+  color: #1a1a1a;
+  text-align: center;
+}
+
+/* ---------- 탭 ---------- */
+.tab-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 146px;
+  display: flex;
+  justify-content: center;
+  height: 51px;
+}
+.tab-wrap .arr {
+  width: 33px;
+  height: 51px;
+  background: no-repeat 0 12px;
+}
+.tab-wrap .arr.prev {
+  background-image: url(../img/tab_prev.png);
+}
+.tab-wrap .arr.next {
+  width: 31px;
+  background-image: url(../img/tab_next.png);
+  background-position: 16px 12px;
+}
+.tabs {
+  display: flex;
+  width: var(--inner);
+}
+.tabs li {
+  flex: 1;
+}
+.tabs a {
+  display: block;
+  height: 51px;
+  border: 1px solid #c8c8c8;
+  border-left: 0;
+  font-size: 18px;
+  line-height: 49px;
+  color: #222;
+  text-align: center;
+  white-space: nowrap;
+}
+.tabs .on a {
+  background: #c99262;
+  border-color: #c99262;
+  color: #fff;
+}
+
+/* ---------- 본문 컬럼 ---------- */
+.rsv {
+  position: absolute;
+  top: 197px;
+  left: calc((var(--box) - var(--inner)) / 2 + 1px);
+  width: var(--inner);
+  color: #222;
+}
+.rsv h3 {
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 26px;
+}
+.rsv h3 em {
+  font-style: normal;
+  color: #c99262;
+}
+
+/* 1. 골프장 선택 */
+.sec-club {
+  margin-top: 60px;
+}
+.radio-list {
+  display: flex;
+  height: 50px;
+  margin-top: 10px;
+  border-bottom: 1px solid #c8c8c8;
+}
+.radio-list li:first-child {
+  width: 186.75px;
+}
+.radio-list label {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.radio-list input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.radio-list i {
+  width: 20px;
+  height: 20px;
+  margin-right: 9.2px;
+  background: url(../img/radio_off.jpg) no-repeat 0 0 / 20px 20px;
+}
+.radio-list input:checked + i {
+  background-image: url(../img/radio_on.jpg);
+}
+
+/* 2. 날짜 선택 */
+.sec-date {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 49px;
+}
+.cal-box {
+  width: var(--cal);
+}
+.cal-box.next {
+  padding-top: 43px;
+}
+.cal-tit {
+  position: relative;
+  width: 480px;
+  height: 33px;
+  margin-bottom: 10px;
+}
+.cal-tit h3 {
+  line-height: 33px;
+}
+.cal-tit .more {
+  position: absolute;
+  right: 0;
+  top: 10px;
+  width: 135px;
+  background: url(../img/link_arrow.png) no-repeat right 3.5px;
+  font-size: 15px;
+  line-height: 22px;
+  color: #c99262;
+}
+
+/* 달력 머리 (년/월 + 이동버튼) */
+.cal-head {
+  position: relative;
+  height: 75px;
+  border: 1px solid #c8c8c8;
+  border-bottom: 0;
+}
+.cal-head .ym {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 80.5px);
+  font-weight: 400;
+  line-height: 75px;
+  white-space: nowrap;
+}
+.cal-head .y {
+  font-size: 20px;
+  color: #222;
+}
+.cal-head .m {
+  margin-left: 5px;
+  font-size: 30px;
+  color: #444;
+}
+.cal-head button {
+  position: absolute;
+  top: 25px;
+  width: 25px;
+  height: 25px;
+  border: 1px solid #c8c8c8;
+  background: #fff no-repeat center / 7px 13px;
+}
+.cal-head .prev {
+  left: calc(50% - 119px);
+  background-image: url(../img/cal_prev.png);
+}
+.cal-head .next {
+  left: calc(50% + 57px);
+  background-image: url(../img/cal_next.png);
+}
+
+/* 달력 표 – 7칸 균등 */
+.cal-tbl {
+  border: 1px solid #a6a6a6;
+  background: #fff;
+}
+.cal-tbl table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: center;
+  font-size: 15px;
+}
+.cal-tbl th,
+.cal-tbl td {
+  border-top: 1px solid #c8c8c8;
+  border-left: 1px solid #c8c8c8;
+}
+.cal-tbl th:first-child,
+.cal-tbl td:first-child {
+  border-left: 0;
+}
+.cal-tbl th {
+  height: 34px;
+  background: #f6f6f6;
+  font-weight: 400;
+  color: #222;
+}
+.cal-tbl td {
+  height: 55px;
+  padding-top: 4px; /* 윗선 1px 포함해서 글자 5px 지점 */
+  vertical-align: top;
+  line-height: 25px;
+  color: #222;
+}
+.cal-tbl td span {
+  display: block;
+}
+.cal-tbl td a {
+  display: block;
+  height: 100%;
+}
+.cal-tbl .sun {
+  color: #e21313;
+}
+.cal-tbl .sat {
+  color: #036eb8;
+}
+.cal-tbl td.off {
+  background: #f6f6f6;
+  color: #cacaca;
+} /* 지난 날짜 */
+.cal-tbl td.done {
+  background: #f6f6f6;
+} /* 예약 완료 */
+.cal-tbl td.sel {
+  box-shadow: inset 0 0 0 2px #c5730d;
+} /* 선택한 날짜 */
+
+/* 3. 코스 및 시간 선택 */
+.sec-time {
+  margin-top: 45px;
+}
+.sec-time .guide {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 22px;
+  white-space: pre;
+}
+.sec-time .guide em {
+  font-style: normal;
+  color: #c99262;
+}
+.sec-time .guide .indent {
+  padding-left: 8.41px;
+}
+.time-tbl {
+  height: 386px;
+  margin-top: 10px;
+  border: 1px solid #a6a6a6;
+}
+.time-tbl table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.time-tbl th {
+  height: 35px;
+  background: #f8f8f8;
+  border-bottom: 1px solid #c8c8c8;
+  font-size: 15px;
+  font-weight: 400;
+  color: #222;
+}
+.time-tbl col.c {
+  width: 196px;
+}
+
+/* 스크린리더 전용 텍스트 */
+.blind {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
