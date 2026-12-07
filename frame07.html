@@ -6,146 +6,16 @@
     <title>Bear Creek – frame07</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
-
-    <!-- 메인 비주얼 영상형 슬라이드 -->
-    <style type="text/css">
-      /* 감싸는 영역: .visual 이 position:relative + 고정 높이(670px)를 이미 가짐 → overflow 만 추가 */
-      .visual {
-        overflow: hidden;
-        background: #000;
-      }
-      .visual .slogan,
-      .visual .weather {
-        z-index: 3;
-      }
-      .mv-slides {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-        background: #000;
-      }
-      .mv-slide {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        opacity: 0;
-        z-index: 0;
-        transition: opacity 2s ease-in-out;
-        -webkit-transition: opacity 2s ease-in-out;
-      }
-      .mv-slide img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        backface-visibility: hidden;
-        -webkit-backface-visibility: hidden;
-      }
-      .mv-slide.is-active {
-        opacity: 1;
-        z-index: 2;
-      }
-      .mv-slide.is-prev {
-        opacity: 1;
-        z-index: 1;
-        transition: none;
-        -webkit-transition: none;
-      }
-      .mv-slide.is-zoom img {
-        animation: mvZoom 10s linear forwards;
-        -webkit-animation: mvZoom 10s linear forwards;
-      }
-      @keyframes mvZoom {
-        from {
-          transform: scale(1);
-        }
-        to {
-          transform: scale(1.08);
-        }
-      }
-      @-webkit-keyframes mvZoom {
-        from {
-          -webkit-transform: scale(1);
-        }
-        to {
-          -webkit-transform: scale(1.08);
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .mv-slide.is-zoom img {
-          animation: none;
-          -webkit-animation: none;
-        }
-      }
-    </style>
-    <script type="text/javascript">
-      (function () {
-        var HOLD = 5000; // 한 장당 노출 시간(ms)
-        var FADE = 2000; // 전환 시간(ms) - CSS transition 2s 와 맞출 것
-
-        function startZoom(slide) {
-          slide.classList.remove("is-zoom");
-          void slide.offsetWidth;
-          slide.classList.add("is-zoom");
-        }
-
-        function init() {
-          var wrap = document.getElementById("mvSlides");
-          if (!wrap) return;
-          var slides = wrap.querySelectorAll(".mv-slide");
-          if (!slides.length) return;
-
-          for (var i = 0; i < slides.length; i++) {
-            var o = slides[i].getAttribute("data-origin");
-            if (o) slides[i].querySelector("img").style.transformOrigin = o;
-          }
-
-          var cur = 0;
-          slides[0].classList.add("is-active");
-          startZoom(slides[0]);
-          if (slides.length < 2) return;
-
-          function next() {
-            var nextIdx = (cur + 1) % slides.length;
-            var img = slides[nextIdx].querySelector("img");
-            if (!img.complete) {
-              img.addEventListener("load", next, { once: true });
-              img.addEventListener("error", next, { once: true });
-              return;
-            }
-            for (var i = 0; i < slides.length; i++) {
-              if (i !== cur && i !== nextIdx) slides[i].classList.remove("is-prev", "is-zoom");
-            }
-            slides[cur].classList.remove("is-active");
-            slides[cur].classList.add("is-prev");
-            var n = slides[nextIdx];
-            n.style.transition = "none";
-            n.classList.remove("is-prev");
-            startZoom(n);
-            n.style.transition = "";
-            n.classList.add("is-active");
-            cur = nextIdx;
-            setTimeout(next, HOLD + FADE);
-          }
-          setTimeout(next, HOLD + FADE);
-        }
-
-        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-        else init();
-      })();
-    </script>
+    <link rel="stylesheet" href="css/privacy.css" />
+    <link rel="stylesheet" href="css/join-assets.css" />
+    <link rel="stylesheet" href="css/join.css" />
   </head>
   <body>
-    <div class="page v2">
-      <!-- HEADER : frame01 (공지사항 메뉴 대신 로그인/회원가입 박스) -->
-      <header class="header">
+    <div class="page join" style="--box-pb: 0px; --ft-mt: 118px">
+      <!-- HEADER : 회원가입 약관동의 수정 전 (약관 펼침) - PC (1920) (Figma 712:3253) -->
+      <header class="pv-hd">
         <button type="button" class="btn-menu" aria-label="전체메뉴"></button>
         <h1 class="logo">
           <a href="#"><img src="img/logo.png" alt="BEAR CREEK GOLF CLUB" /></a>
@@ -156,188 +26,572 @@
             <li><a href="#">베어크리크 춘천</a></li>
             <li><a href="#">예약</a></li>
             <li><a href="#">고객라운지</a></li>
-            <li class="util">
-              <a href="#">로그인</a>
-              <a href="#">회원가입</a>
-            </li>
           </ul>
         </nav>
+        <div class="member">
+          <a href="#">로그인</a>
+          <i></i>
+          <a href="#">회원가입</a>
+        </div>
       </header>
 
-      <!-- MAIN VISUAL -->
-      <section class="visual">
-        <div class="mv-slides" id="mvSlides">
-          <div class="mv-slide" data-origin="center"><img src="https://www.bearcreek.co.kr/images/main/Main_PC_260915.jpg" alt="베어크리크 골프클럽" /></div>
-          <div class="mv-slide" data-origin="left center"><img src="https://www.bearcreek.co.kr/images/main/Main_PC_260807.jpg" alt="" /></div>
-          <div class="mv-slide" data-origin="right center"><img src="https://www.bearcreek.co.kr/images/main/Main_PC_261103.jpg" alt="" /></div>
-        </div>
-        <div class="slogan">
-          <strong>SPECIAL EXPERIENCE</strong>
-          <p>Bear Creek Offers The Most Natural and Beautiful Experience</p>
-        </div>
-        <ul class="weather">
-          <li>
-            <a href="#">
-              <img src="img/clear.png" alt="" />
-              <span>포천 13.2℃</span>
-            </a>
-          </li>
-          <li>
-            <a href="#">
-              <img src="img/webcam.png" alt="" />
-              <span>Webcam</span>
-            </a>
-          </li>
-          <li>
-            <a href="#">
-              <img src="img/clear.png" alt="" />
-              <span>춘천 13.9℃</span>
-            </a>
-          </li>
-        </ul>
-      </section>
+      <!-- SUB VISUAL -->
+      <div class="join-visual"></div>
 
-      <!-- 공지 배너 -->
-      <ul class="notice">
-        <li>
-          <a href="#">
-            <strong>
-              베어크리크 춘천
-              <br />
-              2026 스타브랜드 대상 수상
-            </strong>
-            <p>
-              매일경제 주최 2026 스타브랜드 대상
-              <br />
-              퍼블릭 골프클럽 부문에 베어크리크 춘천이
-              <br />
-              6년 연속 대상을 수상하였습니다.
-            </p>
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <strong>
-              베어크리크 포천, 춘천
-              <br />
-              동계 라운드 안전 및 화재 예방 안내
-            </strong>
-            <p>
-              고객님의 안전하고 즐거운 라운드를 위하여
-              <br />
-              동절기 사고 예방 및 화재 주의사항을 안내해 드립니다.
-              <br />
-              라운드 전 안전수칙을 반드시 확인하시어
-              <br />
-              따뜻하고 안전한 플레이를 즐기시기 바랍니다.
-            </p>
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <strong>
-              베어크리크 포천
-              <br />
-              크리크코스를 새롭게 단장합니다.
-            </strong>
-            <p>
-              코스 리뉴얼로 인하여 2026년 11월 16일(월)부터
-              <br />
-              크리크코스 운영이 중단되오니
-              <br />
-              이용에 참고해 주시기 바랍니다.
-              <br />
-              &nbsp;
-              <br />
-              (2027. 06. 오픈 예정)
-            </p>
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <strong>
-              베어크리크 2023년도
-              <br />
-              적립분 마일리지 소멸 안내
-            </strong>
-            <p>
-              2023년도 적립된 마일리지가
-              <br />
-              베어크리크 인터넷 회원 약관에 따라
-              <br />
-              2026년 12월 31일 24시 이후
-              <br />
-              일괄 소멸됩니다.
-            </p>
-          </a>
-        </li>
-      </ul>
+      <!-- CONTENTS -->
+      <div class="join-box">
+        <p class="location">Home<i></i>회원가입</p>
+        <div class="tit-bar"></div>
+        <h2 class="join-tit">회원가입</h2>
 
-      <!-- 멤버십 + 레스토랑 -->
-      <section class="cont">
-        <div class="left">
-          <div class="membership">
-            <div class="txt">
-              <h2>베어크리크 멤버십</h2>
-              <em>Bear Creek Membership</em>
-              <p>
-                베어크리크 멤버십에 가입하시면 온라인 예약,
-                <br />
-                마일리지 적립 등 다양한 서비스를 이용하실 수 있습니다.
-                <br />
-                멤버십 회원을 위한 MVP 클럽, 생일할인 등
-                <br />
-                다양한 혜택으로 찾아뵙겠습니다.
-              </p>
-              <a href="#" class="btn">혜택 상세보기</a>
+        <div class="join-body">
+          <ul class="join-tabs">
+            <li class="on"><a href="#">회원가입</a></li>
+            <li><a href="#">회원번호 찾기</a></li>
+            <li><a href="#">비밀번호 찾기</a></li>
+          </ul>
+
+          <p class="join-notice">회원가입시 회원번호(6자리)가 자동으로 부여되며, 반드시 본인 책임 하에 이용해 주시기 바랍니다.</p>
+
+          <ol class="join-steps">
+            <li class="on"><i class="s1"></i>약관동의</li>
+            <li class="arr" aria-hidden="true"></li>
+            <li><i class="s2"></i>정보입력</li>
+            <li class="arr" aria-hidden="true"></li>
+            <li><i class="s3"></i>가입완료</li>
+          </ol>
+
+          <!-- 약관 목록 (펼침) -->
+          <div class="agree-list">
+            <div class="agree-row all">
+              <label><input type="checkbox" class="chk-all" /><i></i><span>전체동의</span></label>
+            </div>
+            <div class="agree-row">
+              <label><input type="checkbox" /><i></i><span>인터넷 회원약관[필수]</span></label>
+              <button type="button" class="view" aria-expanded="true" aria-label="인터넷 회원약관[필수] 내용 접기"></button>
+            </div>
+            <div class="terms-box">
+            <div class="terms">
+            <div class="t-sec">
+            <h4>제1조 [목적]</h4>
+            <p>이 약관은 BEAR CREEK GOLF CLUB이 제공하는 인터넷 서비스를 회원이 이용함에 있어 서비스의 이용조건 및 절차에 관한 사항과 기타 필요한 사항을 규정함을 목적으로 한다.</p>
+            </div>
+            <div class="t-sec">
+            <h4>제2조 [약관의 효력과 변경]</h4>
+            <div class="t-item"><b>1.</b><p>약관은 회원에게 온라인상에서 공시함으로써 효력을 발생한다.</p></div>
+            <div class="t-item"><b>2.</b><p>회사는 사정 변경의 경우와 중요 사유가 있을 때 약관을 변경할 수 있으며, 변경된 약관의 효력은 변경 전에 가입한 회원전체에게 공시를 한후에 7일이 경과한 날부터 효력이 발생한다.</p></div>
+            </div>
+            <div class="t-sec">
+            <h4>제3조 [약관 외 사항의 처리]</h4>
+            <p>본 약관에 명시되지 않은 사항이 관계법령에 규정되어 있을 경우, 그 규정에 따른다.</p>
+            </div>
+            <div class="t-sec">
+            <h4>제4조 [회원가입]</h4>
+            <div class="t-item"><b>1.</b><p>회원가입은 신청자의 회원가입신청에 대한 회사의 가입승낙과 이용자의 약관내용에 대한 동의로 성립된다.</p></div>
+            <div class="t-item"><b>2.</b><p>회원가입방법은 베어크리크 홈페이지(www.bearcreek.co.kr)에 접속하여 실명확인 절차와 함께 회사에서 요청하는 개인신상정보를 제공하여야 하며, 아울러 회사가 정한 위약예치금을 회사 지정계좌로 입금하여야 한다. 입금이 확인되면 관리자의 승인 후에 부여된 회원번호(ID) 와 비밀번호를 사용하여 인터넷 예약을 할 수 있다.</p></div>
+            <div class="t-item"><b>3.</b><p>회사는 다음 각 호에 해당하는 회원가입 신청에 대하여는 이를 승낙하지 아니한다. ⓐ 타인의 명의를 사용하여 신청하였을 경우 ⓑ 회원가입신청서의 내용을 허위로 기재하였거나 허위서류를 첨부하여 신청하였을 경우 ⓒ 사회의 공공질서 혹은 부정한 목적 달성을 위해 신청하였을 경우 ⓓ 기타 이용고객의 귀책사유로 이용승낙이 곤란한 경우</p></div>
+            </div>
+            <div class="t-sec">
+            <h4>제5조 [개인정보 보호]</h4>
+            <div class="t-item"><b>1.</b><p>회원가입시 서비스제공을 위하여 필요한 범위에서 개인정보를 수집한다. 단, 관련 법령상 의무이행을 위해서 필요로 하는 경우 관련 법률에서 정한 개인정보를 수집할 수 있다.</p></div>
+            <div class="t-item"><b>2.</b><p>인터넷 회원가입 절차를 완료함으로서 개인정보수집 및 처리에 관하여 동의한 것으로 간주한다.</p></div>
+            <div class="t-item"><b>3.</b><p>개인정보보호 및 개인정보 관련 사항은 관련 법령 및 회사의 개인정보처리방침에 따른다.</p></div>
+            </div>
+            <div class="t-sec">
+            <h4>제6조 [회사의 의무]</h4>
+            <div class="t-item"><b>1.</b><p>회사는 특별한 사정이 없는 한 회원이 신청한 서비스 제공 개시일에 서비스를 이용할 수 있도록 한다.</p></div>
+            <div class="t-item"><b>2.</b><p>회사는 이 약관에서 정한 바에 따라 계속적, 안정적으로 서비스를 제공할 의무가 있다. (단, 천재지변, 비상사태 또는 그밖에 부득이한 사유가 있는 경우에는 그러하지 않는다.)</p></div>
+            <div class="t-item"><b>3.</b><p>회사는 회원의 개인신상정보를 본인의 승낙 없이 타인에게 누설, 배포하여서는 아니된다. (단, 전기통신관련법 등 관계법령에 의하여 관계 국가기관 등의 요구가 있을 경우에는 예외로 한다.)</p></div>
+            <div class="t-item"><b>4.</b><p>회사는 회원으로부터 제기되는 의견이나 불만이 정당하다고 인정할 경우에는 즉각적인 조치를 취한다. (단 즉각적인 조치가 불가한 경우에는 회원에게 그 사유와 처리 일정을 유,무선으로 통보한다.)</p></div>
+            </div>
+            <div class="t-sec">
+            <h4>제7조 [회원의 의무]</h4>
+            <div class="t-item"><b>1.</b><p>회원번호(ID) 및 비밀번호에 관한 모든 관리 책임은 회원에게 있다.</p></div>
+            <div class="t-item"><b>2.</b><p>회원은 본인의 번호(ID)가 부정하게 사용된 사실을 알았을 경우 반드시 회사에 그 사실을 통보하여야 한다.</p></div>
+            <div class="t-item"><b>3.</b><p>회원은 항상 상호신뢰를 바탕으로 회사 및 회원의 이익을 도모해야 하며, 잘못된 정보를 제공하는 등의 행위를 해서는 아니된다.</p></div>
+            <div class="t-item"><b>4.</b><p>회원은 주중, 주말 예약권을 상업적으로 이용하면 아니된다.</p></div>
+            <div class="t-item"><b>5.</b><p>회원은 이 약관 및 관계법령에서 규정한 사항을 준수하여야 한다.</p></div>
+            </div>
+            <div class="t-sec">
+            <h4>제8조 [회원정보의 변경]</h4>
+            <div class="t-item"><b>1.</b><p>회원은 최초의 개인신상정보 내용과 변동사항이 있을 경우 반드시 변경내용을 회사에 통지해야 하며, 만약 이를 이행하지 않았을 경우 발생하는 불이익에 대해서는 회사가 책임지지 않는다.</p></div>
+            <div class="t-item"><b>2.</b><p>제①항의 규정에 의하여 개인신상정보를 변경하기 위해서는 온라인상에서 이루어지는 것을 원칙으로 하고, 부득이 한 경우에는 전화나 그 밖의 방법을 이용할 수 있다.</p></div>
+            </div>
+            <div class="t-sec">
+            <h4>제9조 [위약금 징수]</h4>
+            <p>회사는 회원이 위약을 하였을 경우 소정의 위약금을 징수할 수 있다.</p>
+            </div>
+            <div class="t-sec">
+            <h4>제10조 [그린피 마일리지 서비스]</h4>
+            <p>“그린피 마일리지 서비스”는 클럽의 예약서비스를 이용할 목적으로 가입한 인터넷 회원(유료회원)에게 내장시마다 그린피에 대한 마일리지 포인트를 적립하여 클럽이 정한 포인트를 초과 적립할 경우 해당 포인트 범위에서 이용할 수 있는 서비스이다.</p>
+            <div class="t-item"><b>1.</b><p>“그린피 마일리지 서비스”는 인터넷회원 대상의 그린피(입장료)에 대하여 내장시마다 주중, 주말 2%를 포인트로 적립하여 누적 포인트가 10,000포인트 이상시 클럽 내에서 현금 처럼 이용할 수 있다.</p></div>
+            <div class="t-item"><b>2.</b><p>적립한 포인트는 적립일로 부터 3년후 해당년도 12월 31일까지 유효하며, 유효기간 내에 사용하지 않은 포인트는 자동소멸된다.</p></div>
+            <div class="t-item"><b>3.</b><p>“그린피 마일리지 서비스”의 모든 내용은 클럽 사정에 의해 사전고지 없이 변경될 수 있으며, 이용안내 및 변경사항은 홈페이지 본문에 게시 한다.</p></div>
+            <div class="t-item"><b>4.</b><p>시행일자는 2015년 4월 1일자로 한다.</p></div>
+            </div>
+            <div class="t-sec">
+            <h4>제11조 [탈회 및 자격 제한]</h4>
+            <div class="t-item"><b>1.</b><p>회원이 탈회를 원할 때는 본인이 직접 온라인상으로 탈회신청을 해야 하며, 접수된 탈회신청 건에 대하여 회사는 잔여 위약예치금 원금을 전액 환불한다.</p></div>
+            <div class="t-item"><b>2.</b><p>회사는 회원이 다음 사항에 해당하는 행위를 하였을 경우 사전 통지없이 회원자격을 박탈 또는 일시 정지 시킬 수 있다. ⓐ 국익 또는 공익을 저해할 목적으로 정보를 제공한 경우 ⓑ 잘못된 정보를 제공한 경우 ⓒ 타인의 회원번호(ID)나 비밀 번호를 도용한 경우 ⓓ 타인의 명예를 손상시키거나 불이익을 주는 경우 ⓔ 서비스의 건전한 이용을 저해하는 경우 ⓕ 1년간 이용실적이 없는 경우 ⓖ 기타 관련법령이나 회사가 정한 이용약관에 위배되는 경우</p></div>
+            <div class="t-item"><b>3.</b><p>회원은 탈회후 6개월간 재가입 할 수 없다.</p></div>
+            </div>
+            <div class="t-sec">
+            <h4>제12조 [광고의 게재]</h4>
+            <p>회사는 서비스의 운용과 관련하여 서비스화면, 홈페이지, 전자우편등에 광고 등을 게재할 수 있으며, 회사의 서비스를 이용하고자 하는 회원은 이 광고게재에 대하여 동의하는 것으로 간주된다.</p>
+            </div>
+            <div class="t-sec">
+            <h4>제13조 (소송)</h4>
+            <p>서비스 이용으로 발생한 분쟁에 대하여 소송이 제기될 경우 BEAR CREEK GOLF CLUB의 소재지를 관할하는 법원을 관할법원으로 한다.</p>
+            </div>
+            </div>
+            </div>
+            <div class="agree-row">
+              <label><input type="checkbox" /><i></i><span>이용약관[필수]</span></label>
+              <button type="button" class="view" aria-expanded="true" aria-label="이용약관[필수] 내용 접기"></button>
+            </div>
+            <div class="terms-box">
+            <div class="terms">
+            <div class="t-sec">
+            <h4>제1조 (목적)</h4>
+            <p>본 약관은 당 클럽에 입장하는 모든 내장객에게 시설물을 이용하게 함에 있어서 공중이 이용에 필요한 이용상의 세칙을 정하는 것을 목적으로 한다.</p>
+            </div>
+            <div class="t-sec">
+            <h4>제2조 (준수의무)</h4>
+            <p>모든 내장객들은 본연의 목적이 명랑하고 질서있게 이루어질 수 있도록 입장 시에는 반드시 본 약관을 준수하여야 한다.</p>
+            </div>
+            <div class="t-sec">
+            <h4>제3조 (계약의 성립)</h4>
+            <p>본 약관의 성립은 프론트에서 입장명부에 서명하는 등 입장에 관한 수속을 마침으로 이루어 진다.</p>
+            </div>
+            <div class="t-sec">
+            <h4>제4조 (약관의 명시, 설명의무)</h4>
+            <p>본 약관은 프론트 및 홈페이지에서 열람이 가능하도록 게시하였으며, 이용자가 요구하는 경우 사본을 제공하고 이용자가 이해 할 수 있도록 설명한다.</p>
+            </div>
+            <div class="t-sec">
+            <h4>제5조 (예약 신청)</h4>
+            <div class="t-item"><b>1.</b><p>예약신청, 확인, 취소 등 모든 예약관련 업무는 베어크리크 홈페이지(www.bearcreek.co.kr) 를 통해서 가능하며 예약시 회사의 귀책 사유가 인정되지 않거나, 고객의 과실로 인한 책임은 당 클럽에서 책임지지 아니한다.</p></div>
+            <div class="t-item"><b>2.</b><p>부가서비스(SMS)를 통한 예약관련 정보 및 기타정보를 고객의 편의 목적으로 발송할 수 있다. 다만 회사의 귀책 사유가 인정되지 않거나, 수신자 귀책사유로(수신거부, 등록된 핸드폰 번호와 일치하지 않는 경우 등) 전송되지 않은 부분은 당 클럽에서 책임지지 않는다.</p></div>
+            <div class="t-item"><b>3.</b><p>예약시간은 주중, 주말에 관계없이 당 클럽에서 정한 기간 및 방법에 따라 예약일, 경기시간 등 필요한 사항을 예약하고, 당 클럽의 승인을 받아야 한다.</p></div>
+            <div class="t-item"><b>4.</b><p>예약업무 등의 인터넷서비스에 대한 업무상의 저해 및 비정상적인 방법으로 다량의 데이타를 전송하거나 정보처리장치등에 과부하 및 장애를 일으켜 정상적인 서비스를 방해하거나 타인에게 피해를 주어서는 안된다.</p></div>
+            </div>
+            <div class="t-sec">
+            <h4>제6조 (요금의 부담)</h4>
+            <p>당 클럽의 입장요금은 프론트에 공고한 다음의 합계액으로 한다. ㆍ입장료 ㆍ제세 공과금 ㆍ클럽이 별도로 정한 특별요금</p>
+            </div>
+            <div class="t-sec">
+            <h4>제7조 (이용시간과 휴장)</h4>
+            <div class="t-item"><b>1.</b><p>당 클럽의 개ㆍ폐장시간은 일출시간부터 일몰시간까지 함을 원칙으로 하나, 여건에 따라 회사가 별도로 정할 수 있다.</p></div>
+            <div class="t-item"><b>2.</b><p>당 클럽은 클럽의 사정에 따라 정기 또는 임시로 휴장 할 수 있다. 임시 휴장의 경우에 최소한 4일전에는 게시하여야 한다.</p></div>
+            <div class="t-item"><b>3.</b><p>당 클럽이 정한 이용시간과 개장일 이외에는 이용할 수 없다.</p></div>
+            </div>
+            <div class="t-sec">
+            <h4>제8조 (요금의 환불)</h4>
+            <p>부득이한 사정으로 경기를 취소한 경우에는 클럽규정에 의해 정산한다.</p>
+            </div>
+            <div class="t-sec">
+            <h4>제9조 (이용의 거절)</h4>
+            <p>당 클럽은 다음의 경우에 이용을 거절할 수 있다.</p>
+            <div class="t-item"><b>ㆍ</b><p>예약자가 불참하였을 때</p></div>
+            <div class="t-item"><b>ㆍ</b><p>예약된 시간내에 경기 출발이 될 수 없을 때</p></div>
+            <div class="t-item"><b>ㆍ</b><p>정당한 이유없이 경기를 지연시킬 때</p></div>
+            <div class="t-item"><b>ㆍ</b><p>경기 능력이 현저히 부족하여 다른 이용자에게 방해가 될 때</p></div>
+            <div class="t-item"><b>ㆍ</b><p>그린, 잔디, 시설, 비품 등을 심하게 훼손하였을 때</p></div>
+            <div class="t-item"><b>ㆍ</b><p>당 클럽이 정한 복장 및 용모를 위반하였을 때 (청바지, 체육복,배꼽이 드러나는 복장, 여성의 경우 어깨끈이 5cm이하의 복장은 금함)</p></div>
+            <div class="t-item"><b>ㆍ</b><p>비신사적인 음주, 흡연, 도박성 내기 등의 행동을 하였을 때</p></div>
+            <div class="t-item"><b>ㆍ</b><p>당 클럽의 약관을 위반하였을 때</p></div>
+            <div class="t-item"><b>ㆍ</b><p>기타 사유로 골프장 이용에 적합하지 않다고 객관적으로 판단될 때</p></div>
+            </div>
+            <div class="t-sec">
+            <h4>제10조 (경기규칙 적용)</h4>
+            <div class="t-item"><b>1.</b><p>모든 내장객은 대한 골프협회와 당 클럽이 정한 경기 규칙의 적용을 받는다.</p></div>
+            <div class="t-item"><b>2.</b><p>제1항의 두 규칙 사이에 충돌이 있을 때에는 클럽이 정한 경기규칙이 우선한다.</p></div>
+            </div>
+            <div class="t-sec">
+            <h4>제11조 (초과 이용)</h4>
+            <div class="t-item"><b>1.</b><p>모든 내장객은 18홀을 초과하여 이용할 경우에는 당 클럽의 승낙을 받아야 하며 이 경우 당 클럽은 추가 요금의 지급을 요구할 수 있다.</p></div>
+            <div class="t-item"><b>2.</b><p>9홀 추가 이용시는 18홀의 요금(입장료 및 보조원 봉사료, 카트사용료 포함)의 50%를 적용한다.</p></div>
+            </div>
+            <div class="t-sec">
+            <h4>제12조 (경기시 준수사항)</h4>
+            <div class="t-item"><b>1.</b><p>모든 경기자는 골프장 내에서 항상 신사적 에티켓과 매너를 엄수하여야 하며 적절한 양보의 자세를 가져야 한다.</p></div>
+            <div class="t-item"><b>2.</b><p>모든 경기자는 지정된 장소 외에서는 준비 스윙을 해서는 안된다.</p></div>
+            <div class="t-item"><b>3.</b><p>모든 경기자는 타 경기자의 방향으로 준비 스윙을 해서는 안된다.</p></div>
+            <div class="t-item"><b>4.</b><p>안전사고 방지를 위하여 진행 안내원 및 캐디 등의 요청에 적극적으로 협조해야 한다.</p></div>
+            <div class="t-item"><b>5.</b><p>경기자는 타자의 전방에 앞서 진행하거나 전방에 위험을 확인하지 아니하고 진입해서는 안된다.</p></div>
+            <div class="t-item"><b>6.</b><p>진행 안내원 및 캐디 등의 조언이 있더라도 안전한 비거리는 경기자 자신이 확인하여야 한다.</p></div>
+            <div class="t-item"><b>7.</b><p>퍼팅을 끝마쳤을 때는 퍼팅그린에서 신속히 벗어나서 안전한 진입로를 이용하여 다음 홀로 이동하여야 한다.</p></div>
+            <div class="t-item"><b>8.</b><p>경기 진행중 당 클럽이 정한 이용시간이 경과하여 안전 등의 사유로 경기를 지속할 수 없는 경우 경기를 종료하여야 한다. 당 클럽의 경기 종료 안내에도 불구하고 경기를 계속하다 발생한 사고에 대하여는 회사의 귀책 사유가 인정되는 등 특별한 사정이 없는 한 경기자가 책임을 진다.</p></div>
+            <div class="t-item"><b>9.</b><p>경기자는 페워웨이, 그린, 벙커 등 어떠한 장소를 불문하고 경기중 발생시킨 훼손과 변형에 대하여는 경기자가 배상 하여야 한다.</p></div>
+            <div class="t-item"><b>10.</b><p>경기 진행중 다음 각 호의 사유가 발생한 경우에는 경기를 중지하고 그 사유가 끝날 때까지 안전한 장소로 대피 하여야 한다. ㆍ민방위 훈련이 실시될 때 ㆍ뇌성, 낙뢰가 예상될 때 ㆍ기타 이용자의 안정을 위해 필요하다고 인정되어 당 클럽이 대피를 요청할 때</p></div>
+            <div class="t-item"><b>11.</b><p>이용자는 골프장 내에 화재의 위험이 있는 물품을 휴대해서는 안된다.</p></div>
+            </div>
+            <div class="t-sec">
+            <h4>제13조 (골프카 이용 안내)</h4>
+            <div class="t-item"><b>1.</b><p>캐디 동반 라운드시 골프카 운전은 캐디만이 할 수 있고 경기자는 운전을 금한다. 단, 셀프라운드 시 지정된 경기자만 운전 할 수 있다.</p></div>
+            <div class="t-item"><b>2.</b><p>경기자가 직접 운전하는 경우 운전자의 과실로 인한 사고발생시 경기자가 책임을 진다. 단 골프카의 문제로 인해 사고가 발생할 경우 당 클럽이 사고에 대한 책임을 부담한다.</p></div>
+            </div>
+            <div class="t-sec">
+            <h4>제14조 (골프카 이용시 준수사항)</h4>
+            <div class="t-item"><b>1.</b><p>차량의 전면, 후면에 서있어서는 안된다.</p></div>
+            <div class="t-item"><b>2.</b><p>탑승자가 탑승을 완료한 후에 출발하여야 한다.</p></div>
+            <div class="t-item"><b>3.</b><p>손, 발을 밖으로 내밀어서는 안된다. 차량 운전중에는 좌석에 앉아야 한다.</p></div>
+            <div class="t-item"><b>4.</b><p>차량운전중에는 좌석에 앉아야한다.</p></div>
+            <div class="t-item"><b>5.</b><p>경기시 스트로크를 해야 할 경기자의 전방에 앞서 진행하거나 주ㆍ정차 할 수 없다.</p></div>
+            <div class="t-item"><b>6.</b><p>경기자는 인접홀에서 운행되는 골프카의 진입 또는 주ㆍ정차를 충분히 확인한 후 볼을 스트로크 해야 한다.</p></div>
+            <div class="t-item"><b>7.</b><p>경기 진행중 낙뢰가 예상 될 때에는 골프카에서 내린 후 안전하게 그늘집에 대피하여야 한다.</p></div>
+            <div class="t-item"><b>8.</b><p>경기도중 이용자의 고의 과실로 인하여 다른 이용자, 보조원 등 제3자에게 손해를 입힌 경우 이용자는 이에 대한 책임을 진다.</p></div>
+            <div class="t-item"><b>9.</b><p>경기도중 당 클럽의 지휘감독을 받는 캐디의 고의 과실로 인하여 사고가 발생한 경우에는 당 클럽이 이에 대한 책임을 진다.</p></div>
+            <div class="t-item"><b>10.</b><p>사고 발생에 대하여 귀책사유가 클럽에 있는 경우에는 클럽에서 책임을 진다.</p></div>
+            </div>
+            <div class="t-sec">
+            <h4>제15조 (과실에 대한 배상)</h4>
+            <div class="t-item"><b>1.</b><p>제14조 안전수칙 불이행 등으로 야기 되는 각종 사고에 대해서는 당 클럽은 책임을 부담하지 아니한다. 단, 당 클럽 및 종사원의 과실이 있을 경우 당 클럽은 과실범위 내에서 책임을 부담한다.</p></div>
+            <div class="t-item"><b>2.</b><p>이용자가 고의 또는 과실로 골프장의 시설물, 장비 및 비품을 훼손한 때에는 그 손해를 배상하여야 한다.</p></div>
+            </div>
+            <div class="t-sec">
+            <h4>제16조 (불조심의 의무)</h4>
+            <div class="t-item"><b>1.</b><p>이용자는 골프장내에 인화의 위험이 높은 물품을 휴대하여서는 안된다.</p></div>
+            <div class="t-item"><b>2.</b><p>이용자는 지정된 장소 이외에서는 흡연할 수 없다.</p></div>
+            </div>
+            <div class="t-sec">
+            <h4>제17조 (락카 사용 및 보관 물품의 관리)</h4>
+            <div class="t-item"><b>1.</b><p>이용자는 락카 사용 및 락카내 보관 물품에 대하여 본인이 책임지고 관리하여야 한다.</p></div>
+            </div>
+            <div class="t-sec">
+            <h4>제18조 (휴대품의 보관)</h4>
+            <div class="t-item"><b>1.</b><p>이용자는 필요한 경우 금전 또는 귀중품 등 각종 물품에 대하여 별도 보관함에 보관하여 분실을 예방하여야 한다.</p></div>
+            <div class="t-item"><b>2.</b><p>별도 위탁보관하지 아니한 휴대품의 분실 또는 훼손에 대하여는 당클럽은 책임지지 아니한다.</p></div>
+            </div>
+            <div class="t-sec">
+            <h4>제19조 (승용차의 보관 및 안전책임)</h4>
+            <p>내장객의 과실 혹은 내장객이 자신의 편의를 위하여 타인에게 운전하게 하여 발생한 사고에 대해서는 내장객의 책임으로 하며, 당 클럽의 귀책사유로 인해 발생한 사고에 대해서는 귀책사유내에서 책임을 부담한다.</p>
+            </div>
+            <div class="t-sec">
+            <h4>제20조 (골프채의 인수)</h4>
+            <p>이용자는 경기 종료 후 골프채를 인수 할 때 분실, 훼손 여부를 반드시 확인하여야 하며, 당 클럽의 종사원 과실에 의해 골프채가 분실, 훼손이 발생할 경우 과실여부를 확인하여 과실범위내에서 책임을 부담한다.</p>
+            </div>
+            <div class="t-sec">
+            <h4>제21조 (예약과 질서유지)</h4>
+            <p>경기는 예약순서에 의하여 진행하며 사전 예약없이 입장하는 경우에는 당 클럽의 별도 지시를 받아야 하며 질서 유지에 필요한 운영을 하여야 한다.</p>
+            </div>
+            <div class="t-sec">
+            <h4>제22조 (천재지변과 불가항력의 면책)</h4>
+            <p>천재지변과 불가항력에 의하여 내장객이 피해를 입을 때에는 당 클럽은 책임을 지지 않는다.</p>
+            </div>
+            <div class="t-sec">
+            <h4>제23조 (개인정보 보호)</h4>
+            <div class="t-item"><b>1.</b><p>당 클럽은 개인정보 수집시 서비스제공을 위하여 필요한 범위에서 최소한의 개인정보를 수집한다. (예약 및 내장시 : 성명, 내장정보, 스코어, 정산내역, 불량이용기록, 연락처) 단, 관련 법령상 의무이행을 위해서 필요로 하는 경우 관련 법률에서 정한 개인정보를 수집할 수 있다.</p></div>
+            <div class="t-item"><b>2.</b><p>이용자는 입장명부 작성시 개인정보 활용 내용을 별도로 확인하여야 하고 개인정보활용동의서에 서명함으로써 이에 동의한다.</p></div>
+            <div class="t-item"><b>3.</b><p>개인정보보호 및 개인정보 관련 사항은 관련 법령 및 당 클럽의 개인정보처리방침에 따른다.</p></div>
+            </div>
+            <div class="t-sec">
+            <h4>제24조 (기타)</h4>
+            <div class="t-item"><b>1.</b><p>이 약관에 명시되지 않은 사항 또는 이 약관의 해석상의 다툼이 있는 사항에 대하여는 사업자와 이용자가 합의해 결정하되, 합의가 이루어 지지 않은 경우에는 관계 법령에 따른다.</p></div>
+            <div class="t-item"><b>2.</b><p>이 계약과 관련된 분쟁에 관한 소는 당 클럽을 관할하는 법원에 제기한다.</p></div>
+            </div>
+            </div>
+            </div>
+            <div class="agree-row">
+              <label><input type="checkbox" /><i></i><span>개인정보 취급방침[필수]</span></label>
+              <button type="button" class="view" aria-expanded="true" aria-label="개인정보 취급방침[필수] 내용 접기"></button>
+            </div>
+            <div class="terms-box">
+            <div class="terms">
+            <div class="t-sec">
+            <p>'베어크리크골프클럽'은 (이하 '회사'는) 고객님의 개인정보를 중요시하며, "개인정보보호법, 정보통신망 이용촉진 및 정보보호"에 관한 법률을 준수하고 있습니다. 회사는 개인정보취급방침을 통하여 고객님께서 제공하시는 개인정보가 어떠한 용도와 방식으로 이용되고 있으며, 개인정보보호를 위해 어떠한 조치가 취해지고 있는지 알려드립니다. 회사는 개인정보취급방침을 개정하는 경우 웹사이트 공지사항(또는 개별공지)을 통하여 공지할 것입니다. ο 본 방침은 : 2018년 3월 31일 공시, 2018년 4월 10일 부터 시행됩니다.</p>
+            </div>
+            <div class="t-sec">
+            <h4>■ 개인정보 취급(수집ㆍ이용) 항목</h4>
+            <p>회사는 회원가입, 상담, 서비스 신청 등을 위해 아래와 같은 개인정보를 수집하고 있습니다.</p>
+            <p class="b">ο 필수항목</p>
+            <div class="t-item"><b>1)</b><p>인터넷 회원가입시 : 성명, 생년월일, 성별, 회원번호, 비밀번호, 휴대전화번호</p></div>
+            <div class="t-item"><b>2)</b><p>외국인 인터넷 회원가입시 : 성명, 생년월일, 성별, 회원번호, 비밀번호, 휴대전화번호, 외국인 등록번호</p></div>
+            <div class="t-item"><b>3)</b><p>골프장서비스 이용시(셀프라운드 포함) : 성명, 전화번호, 내장정보, 스코어, 정산내역, 불량 이용 기록</p></div>
+            <p class="b">ο 선택항목</p>
+            <div class="t-item"><b>1)</b><p>인터넷 회원가입 : 유선 전화번호, 주소, 이메일</p></div>
+            <p class="b">ο 서비스 이용과정에서 자동으로 생성되어 수집 될 수 있는 항목</p>
+            <p>: IP Address, 쿠키, 화상정보(CCTV에 의한 촬영)</p>
+            <p class="b">ο 유료 서비스 이용 과정 시 수집하는 정보</p>
+            <p>: 신용카드(카드사명, 카드번호), 휴대폰(휴대폰번호, 통신사, 결제승인 번호), 계좌이체(은행명, 계좌번호)</p>
+            <p class="b">ο 수집하는 개인정보는 서비스 제공에 필요한 최소한의 정보만으로 한정되며, 회원님의 기본적 인권을 침해할 우려가 있는 민감한 개인정보(인종, 종교, 사상, 출신지, 본적지, 정치적 성향 및 범죄기록, 건강상태 및 성생활 등)는 수집하지 않습니다.</p>
+            <p class="b">ο 개인정보 수집방법 : 홈페이지, 서면양식, 전화, 팩스, 이메일, 서비스이용</p>
+            <p class="b">ο 동의를 거부할 권리 및 동의를 거부 할 시 불이익</p>
+            <p>: 위 개인정보의 수집 및 이용에 동의하지 않을 경우 필수항목의 경우 회원 가입 및 서비스 제공이 불가능 하며, 선택 항목의 제공을 거부할 경우 관련 편의 제공(사은품, 이벤트안내)등 일부 제한이 있을 수 있습니다.</p>
+            </div>
+            <div class="t-sec">
+            <h4>■ 개인정보의 수집 및 이용목적(개인정보 처리 목적)</h4>
+            <p>회사는 수집한 개인정보를 다음의 목적을 위해 활용합니다.</p>
+            <p class="b">ο 서비스 제공에 관한 계약 이행 및 서비스 제공에 따른 요금정산, 콘텐츠 제공, 구매 및 요금 결제, 물품배송 또는 청구지 등 발송, 금융거래 본인 인증 및 금융 서비스, 요금추심</p>
+            <p class="b">ο 회원 관리</p>
+            <p>회원제 서비스 이용에 따른 본인확인, 개인 식별, 불량회원의 부정 이용 방지와 비인가 사용 방지, 가입 의사 확인, 연령확인, 만14세 미만 아동 개인정보 수집 시 법정 대리인 동의여부 확인, 불만처리 등 민원처리, 고지사항 전달</p>
+            </div>
+            <div class="t-sec">
+            <h4>■ 개인정보의 보유 및 이용기간(개인정보 처리 및 보유기간)</h4>
+            <p>이용자가 인터넷 회원으로서 회사에 제공하는 서비스를 이용하는 동안 회사는 이용자들의 개인정보를 계속적으로 보유하며 예약서비스 제공을 위해 이용합니다. 인터넷회원 탈회시 해당 정보를 지체 없이 파기합니다. 단, 다음의 정보에 대해서는 아래의 이유로 명시한 기간 동안 보존합니다.</p>
+            <p>보존 항목 : 접속 로그, 접속 IP 정보, 성명, 전화번호, 내장정보, 스코어</p>
+            <p>보존 근거 : 개인정보취급방침</p>
+            <p>보존 기간 : 6개월</p>
+            </div>
+            <div class="t-sec">
+            <p>그리고 관계법령의 규정에 의하여 보존할 필요가 있는 경우 회사는 아래와 같이 관계법령에서 정한 일정한 기간 동안 회원정보를 보관합니다.</p>
+            <p>보존 항목 : 이름, 생년월일, 성별, 로그인ID, 비밀번호, 자택 전화번호, 자택 주소, 휴대전화번호, 이메일</p>
+            <p>보존 근거 : 신용정보의 이용 및 보호에 관한 법률</p>
+            <p>보존 기간 : 3년</p>
+            </div>
+            <div class="t-sec">
+            <p>보존 항목 : 신용카드 정보 , 은행계좌 정보 , 결제기록</p>
+            <p>보존 근거 : 전자상거래등에서의 소비자보호에 관한 법률</p>
+            <p>보존 기간 : 5년</p>
+            </div>
+            <div class="t-sec">
+            <p>표시/광고에 관한 기록 : 6개월 (전자상거래등에서의 소비자보호에 관한 법률)</p>
+            <p>계약 또는 청약철회 등에 관한 기록 : 5년 (전자상거래등에서의 소비자보호에 관한 법률)</p>
+            <p>대금결제 및 재화 등의 공급에 관한 기록 : 5년 (전자상거래등에서의 소비자보호에 관한 법률)</p>
+            <p>소비자의 불만 또는 분쟁처리에 관한 기록 : 3년 (전자상거래등에서의 소비자보호에 관한 법률)</p>
+            <p>신용정보의 수집/처리 및 이용 등에 관한 기록 : 3년 (신용정보의 이용 및 보호에 관한 법률)</p>
+            </div>
+            <div class="t-sec">
+            <h4>■ 서비스 이행을 위한 개인정보 처리 위탁 내용</h4>
+            <p>회사는 개인정보의 처리와 관련하여 아래와 같이 업무를 위탁하고 있으며, 관계 법령에 따라 위탁계약 시 개인정보가 안전하게 관리될 수 있도록 필요한 사항을 규정하고 있습니다.</p>
+            <p class="b">ο 서비스 제공을 위한 시스템 운영 위탁</p>
+            <div class="t-item"><b>-</b><p>수탁자 : 무노스, 유니디아, 가비아</p></div>
+            <div class="t-item"><b>-</b><p>위탁업무 : 골프장관리시스템, 서버 및 네트워크 관리, 홈페이지 및 모바일 앱 운영, 보안장비 관리 및 관제, 영업지원시스템</p></div>
+            <div class="t-item"><b>-</b><p>보유/이용기간 : 수탁업무가 종료될 경우 즉시 파기</p></div>
+            <p class="b">ο 서비스 제공을 위한 운영 위탁</p>
+            <div class="t-item"><b>-</b><p>수탁자 : ㈜신세계푸드, ㈜조은날, ㈜SJ엠에스</p></div>
+            <div class="t-item"><b>-</b><p>위탁업무 : 식음서비스, 프로샵, 고객서비스(현관 및 락카 운영)</p></div>
+            <div class="t-item"><b>-</b><p>보유/이용기간 : 수탁업무가 종료될 경우 즉시 파기</p></div>
+            <p class="b">ο 배송서비스</p>
+            <div class="t-item"><b>-</b><p>수탁자 : 우체국, KGB택배(주)</p></div>
+            <div class="t-item"><b>-</b><p>위탁업무 : 이벤트 경품, 분실물, 구입상품 등 배송</p></div>
+            <div class="t-item"><b>-</b><p>보유/이용기간 : 수탁업무가 종료될 경우 즉시 파기</p></div>
+            <p class="b">ο 결제서비스</p>
+            <div class="t-item"><b>-</b><p>수탁자 : 카드사(현대/롯데/KB/BC/삼성/신한/하나 SK/씨티/농협/광주/전북/제주/수협)</p></div>
+            <div class="t-item"><b>-</b><p>위탁업무 : 오프라인 결제서비스</p></div>
+            <div class="t-item"><b>-</b><p>보유/이용기간 : 해당 업체에서 이미 보유하고 있는 개인정보로 별도 저장하지 않음</p></div>
+            <p class="b">ο 본인확인</p>
+            <div class="t-item"><b>-</b><p>수탁자 : ㈜NICE신용평가정보</p></div>
+            <div class="t-item"><b>-</b><p>위탁업무 : 홈페이지 아이핀, 휴대폰</p></div>
+            <div class="t-item"><b>-</b><p>보유/이용기간 : 해당 업체에서 이미 보유하고 있는 개인정보로 별도 저장하지 않음</p></div>
+            <p class="b">ο SMS전송</p>
+            <div class="t-item"><b>-</b><p>수탁자 : ㈜다우기술</p></div>
+            <div class="t-item"><b>-</b><p>위탁업무 : SMS 전송</p></div>
+            <div class="t-item"><b>-</b><p>보유/이용기간 : 수탁업무가 종료될 경우 즉시 파기</p></div>
+            </div>
+            <div class="t-sec">
+            <h4>■ 개인정보의 파기절차 및 방법</h4>
+            <p>회사는 원칙적으로 개인정보 수집 및 이용목적이 달성된 후에는 해당 정보를 지체없이 파기합니다. 파기절차 및 방법은 다음과 같습니다.</p>
+            <p class="b">ο 파기절차</p>
+            <p>회원님이 회원가입 등을 위해 입력하신 정보는 목적이 달성된 후 별도의 DB로 옮겨져(종이의 경우 별도의 서류함) 내부 방침 및 기타 관련 법령에 의한 정보보호 사유에 따라(보유 및 이용기간 참조) 일정 기간 저장된 후 파기되어집니다.</p>
+            <p>별도 DB로 옮겨진 개인정보는 법률에 의한 경우가 아니고서는 보유되어지는 이외의 다른 목적으로 이용되지 않습니다.</p>
+            <p class="b">ο 파기방법</p>
+            <div class="t-item"><b>-</b><p>전자적 파일형태로 저장된 개인정보는 기록을 재생할 수 없는 기술적 방법을 사용하여 삭제합니다.</p></div>
+            <div class="t-item"><b>-</b><p>종이에 출력된 개인정보는 분쇄기로 분쇄하거나 소각을 통하여 파기합니다.</p></div>
+            </div>
+            <div class="t-sec">
+            <h4>■ 개인정보의 보관 안전성 확보</h4>
+            <p>회사는 수집된 개인정보의 안전성 확보를 위하여 다음의 물리적, 기술적, 관리적 조치를 취하고 있습니다.</p>
+            <p class="b">ο 물리적 조치</p>
+            <p>회사는 해킹 및 악성코드 등의 감염으로 인한 정보 유출을 방지하기 위하여 보안프로그램을 설치 운영하고 있으며 허가되지 않은 자의 시스템 접근 차단을 위하여 방화벽 및 침입차단 시스템을 운영하고 있습니다.</p>
+            <p class="b">ο 관리적 조치</p>
+            <p>회사는 수집한 개인정보 중 관계법령에 따라 암호화 하여야 하는 정보에 대해서는 암호화를 통하여 안전하게 보관합니다.</p>
+            </div>
+            <div class="t-sec">
+            <h4>■ 이용자 및 법정대리인의 권리와 그 행사방법</h4>
+            <p>이용자 및 법정 대리인은 언제든지 등록되어 있는 자신 혹은 당해 만 14세 미만아동의 개인정보를 조회하거나 수정할 수 있으며 가입해지를 요청할 수도 있습니다. 이용자 혹은 만 14세 미만 아동의 개인정보 조회 ㆍ 수정을 위해서는 ‘개인정보변경’(또는 ‘회원정보수정’ 등)을 가입해지(동의철회) 를 위해서는 “회원탈퇴”를 클릭하여 본인 확인 절차를 거치신 후 직접 열람, 정정 또는 탈퇴가 가능합니다. 혹은 개인정보관리책임자에게 서면, 전화 또는 이메일로 연락하시면 지체없이 조치하겠습니다. 귀하가 개인정보의 오류에 대한 정정을 요청하신 경우에는 정정을 완료하기 전까지 당해 개인정보를 이용 또는 제공하지 않습니다. 또한 잘못된 개인정보를 제3자에게 이미 제공한 경우에는 정정 처리결과를 제3자에게 지체없이 통지하여 정정이 이루어지도록 하겠습니다. 회사는 이용자 혹은 법정 대리인의 요청에 의해 해지 또는 삭제된 개인정보는 “회사가 수집하는 개인정보의 보유 및 이용기간”에 명시된 바에 따라 처리하고 그 외의 용도로 열람 또는 이용할 수 없도록 처리하고 있습니다.</p>
+            </div>
+            <div class="t-sec">
+            <h4>■ 개인정보 자동수집 장치의 설치, 운영 및 그 거부에 관한 사항</h4>
+            <p>회사는 귀하의 정보를 수시로 저장하고 찾아내는 ‘쿠키(cookie)’ 등을 운용합니다. 쿠키란 회사의 웹사이트를 운영하는데 이용되는 서버가 귀하의 브라우저에 보내는 아주 작은 텍스트 파일로서 귀하의 컴퓨터 하드디스크에 저장됩니다. 회사은(는) 다음과 같은 목적을 위해 쿠키를 사용합니다.</p>
+            </div>
+            <div class="t-sec">
+            <h4>▶ 쿠키 등 사용 목적</h4>
+            <p>- 회원과 비회원의 접속 빈도나 방문 시간 등을 분석, 이용자의 취향과 관심분야를 파악 및 자취 추적, 각종 이벤트 참여 정도 및 방문 회수 파악 등을 통한 타겟 마케팅 및 개인 맞춤 서비스 제공</p>
+            </div>
+            <div class="t-sec">
+            <p>귀하는 쿠키 설치에 대한 선택권을 가지고 있습니다. 따라서, 귀하는 웹브라우저에서 옵션을 설정함으로써 모든 쿠키를 허용하거나, 쿠키가 저장될 때마다 확인을 거치거나, 아니면 모든 쿠키의 저장을 거부할 수도 있습니다.</p>
+            </div>
+            <div class="t-sec">
+            <h4>▶ 쿠키 설정 거부 방법</h4>
+            <p>예: 쿠키 설정을 거부하는 방법으로는 회원님이 사용하시는 웹 브라우저의 옵션을 선택함으로써 모든 쿠키를 허용하거나 쿠키를 저장할 때마다 확인을 거치거나, 모든 쿠키의 저장을 거부할 수 있습니다. 설정방법 예(인터넷 익스플로어의 경우) : 웹 브라우저 상단의 도구 &gt; 인터넷 옵션 &gt; 개인정보 단, 귀하께서 쿠키 설치를 거부하였을 경우 서비스 제공에 어려움이 있을 수 있습니다.</p>
+            </div>
+            <div class="t-sec">
+            <h4>■ 개인정보에 관한 민원서비스</h4>
+            <p>회사는 고객의 개인정보를 보호하고 개인정보와 관련한 불만을 처리하기 위하여 아래와 같이 관련 부서 및 개인정보관리책임자를 지정하고 있습니다.</p>
+            <p>고객서비스담당 부서 : 지원실</p>
+            <p>전화번호 : 031-539-5725</p>
+            <p>이메일 : admin@bearcreek.co.kr</p>
+            </div>
+            <div class="t-sec">
+            <p>개인정보관리책임자 성명 : 이재종 전무</p>
+            <p>전화번호 : 031-539-5725</p>
+            <p>이메일 : admin@bearcreek.co.kr</p>
+            </div>
+            <div class="t-sec">
+            <p>개인정보관리담당자 성명 : 임현석 대리</p>
+            <p>전화번호 : 031-539-5725</p>
+            <p>이메일 : admin@bearcreek.co.kr</p>
+            </div>
+            <div class="t-sec">
+            <p>귀하께서는 회사의 서비스를 이용하시며 발생하는 모든 개인정보보호 관련 민원을 개인정보관리책임자 혹은 담당부서로 신고하실 수 있습니다. 회사는 이용자들의 신고사항에 대해 신속하게 충분한 답변을 드릴 것입니다.</p>
+            <p>기타 개인정보침해에 대한 신고나 상담이 필요하신 경우에는 아래 기관에 문의하시기 바랍니다.</p>
+            <p>1.개인분쟁조정위원회 (www.1336.or.kr/1336)</p>
+            <p>2.정보보호마크인증위원회 (www.eprivacy.or.kr/02-580-0533~4)</p>
+            <p>3.대검찰청 인터넷범죄수사센터 (http://icic.sppo.go.kr/02-3480-3600)</p>
+            <p>4.경찰청 사이버테러대응센터 (www.ctrc.go.kr/02-392-0330)</p>
+            </div>
+            <div class="t-sec">
+            <h4>■ 만14세 미만 아동의 개인정보 보호</h4>
+            <p>회사는 만14세 미만의 아동에 대하여 인터넷을 통한 회원가입을 제한하고 있습니다.</p>
+            <p>회원가입이 필요한 만14세 미만의 아동의 경우 준비된 서식작성을 통하여 회원가입이 가능합니다.</p>
+            </div>
+            <div class="t-sec">
+            <h4>■ 공지의 의무</h4>
+            <p>현 개인정보처리방침의 내용은 정부의 정책 또는 보안기술의 변경에 따라 내용의 추가 삭제 및 수정이 있을 수 있습니다. 변동이 있을 시에는 시행하기 최소10일전에 홈페이지의 “공지사항”을 통해 변경이유 및 내용 등을 공지할 것입니다.</p>
+            <p>제정일자 : 2007년 11월 20일</p>
+            <p>개정일자 : 2022년 04월 12일</p>
+            </div>
+            </div>
+            </div>
+            <div class="agree-row">
+              <label><input type="checkbox" /><i></i><span>개인정보 수집 및 이용[필수]</span></label>
+              <button type="button" class="view" aria-expanded="true" aria-label="개인정보 수집 및 이용[필수] 내용 접기"></button>
+            </div>
+            <div class="terms-box">
+            <div class="terms no-gap">
+            <table class="t-tbl">
+              <colgroup><col style="width:285px" /><col style="width:285px" /><col style="width:245px" /></colgroup>
+              <thead><tr><th scope="col">목적</th><th scope="col">항목</th><th scope="col">보유기간</th></tr></thead>
+              <tbody>
+                <tr><td>이용자 식별 및 본인여부 확인</td><td rowspan="2">성명, 생년월일, 성별, 회원번호, 비밀번호, 휴대전화번호</td><td rowspan="4">회원 탈퇴 후 5일 까지</td></tr>
+                <tr><td>계약 이행을 위한 연락 민원 등 고객 고충 처리</td></tr>
+                <tr><td>외국인 여부 확인</td><td>성명, 생년월일, 성별, 회원번호, 비밀번호, 휴대전화번호, 외국인등록번호</td></tr>
+                <tr><td>이용여부확인, 부정이용방지</td><td>IP Address, 로그인 일자</td></tr>
+              </tbody>
+            </table>
+            </div>
+            </div>
+            <div class="agree-row">
+              <label><input type="checkbox" checked /><i></i><span>개인정보 처리 위탁 동의[필수]</span></label>
+              <button type="button" class="view" aria-expanded="true" aria-label="개인정보 처리 위탁 동의[필수] 내용 접기"></button>
+            </div>
+            <div class="terms-box">
+            <div class="terms no-gap">
+            <div class="t-sec">
+            <h4>■ 서비스 이행을 위한 개인정보 처리 위탁 내용</h4>
+            <p>회사는 개인정보의 처리와 관련하여 아래와 같이 업무를 위탁하고 있으며, 관계 법령에 따라 위탁계약 시 개인정보가 안전하게 관리될 수 있도록 필요한 사항을 규정하고 있습니다.</p>
+            <p class="b">ο 서비스 제공을 위한 시스템 운영 위탁</p>
+            <div class="t-item"><b>-</b><p>수탁자 : 무노스, 코넥, 와일리, 올리브스토리, 가비아</p></div>
+            <div class="t-item"><b>-</b><p>위탁업무 : 골프장관리시스템, 서버 및 네트워크 관리, 홈페이지 및 모바일 앱 운영, 보안장비 관리 및 관제, 영업지원시스템</p></div>
+            <div class="t-item"><b>-</b><p>보유/이용기간 : 수탁업무가 종료될 경우 즉시 파기</p></div>
+            <p class="b">ο 서비스 제공을 위한 운영 위탁</p>
+            <div class="t-item"><b>-</b><p>수탁자 : ㈜신세계푸드, ㈜조은날, ㈜SJ엠에스</p></div>
+            <div class="t-item"><b>-</b><p>위탁업무 : 식음서비스, 프로샵, 고객서비스(현관 및 락카 운영)</p></div>
+            <div class="t-item"><b>-</b><p>보유/이용기간 : 수탁업무가 종료될 경우 즉시 파기</p></div>
+            <p class="b">ο 배송서비스</p>
+            <div class="t-item"><b>-</b><p>수탁자 : 우체국, KGB택배(주)</p></div>
+            <div class="t-item"><b>-</b><p>위탁업무 : 이벤트 경품, 분실물, 구입상품 등 배송</p></div>
+            <div class="t-item"><b>-</b><p>보유/이용기간 : 수탁업무가 종료될 경우 즉시 파기</p></div>
+            <p class="b">ο 결제서비스</p>
+            <div class="t-item"><b>-</b><p>수탁자 : 카드사(현대/롯데/KB/BC/삼성/신한/외환/하나 SK/씨티/농협/광주/전북/제주/수협)</p></div>
+            <div class="t-item"><b>-</b><p>위탁업무 : 오프라인 결제서비스</p></div>
+            <div class="t-item"><b>-</b><p>보유/이용기간 : 해당 업체에서 이미 보유하고 있는 개인정보로 별도 저장하지 않음</p></div>
+            <p class="b">ο 본인확인</p>
+            <div class="t-item"><b>-</b><p>수탁자 : ㈜NICE신용평가정보</p></div>
+            <div class="t-item"><b>-</b><p>위탁업무 : 홈페이지 아이핀, 휴대폰</p></div>
+            <div class="t-item"><b>-</b><p>보유/이용기간 : 해당 업체에서 이미 보유하고 있는 개인정보로 별도 저장하지 않음</p></div>
+            <p class="b">ο SMS전송</p>
+            <div class="t-item"><b>-</b><p>수탁자 : ㈜케이티</p></div>
+            <div class="t-item"><b>-</b><p>위탁업무 : SMS 전송</p></div>
+            <div class="t-item"><b>-</b><p>보유/이용기간 : 수탁업무가 종료될 경우 즉시 파기</p></div>
+            </div>
+            </div>
+            </div>
+            <div class="agree-row">
+              <label><input type="checkbox" /><i></i><span>마케팅 개인정보 수집 및 이용[선택]</span></label>
+              <button type="button" class="view" aria-expanded="true" aria-label="마케팅 개인정보 수집 및 이용[선택] 내용 접기"></button>
+            </div>
+            <div class="terms-box">
+            <div class="terms no-gap">
+            <div class="t-sec">
+            <p>동의하지 아니한 경우에도 Bearcreek G.C 홈페이지를 이용하실 수 있으나, 사은행사 안내 등의 혜택에 제한이 있습니다.</p>
+            <p class="b">ο 수집하는 개인정보의 항목</p>
+            <div class="t-item"><b>-</b><p>성명, 생년월일, 성별, 회원번호, 이메일, 자택주소, 자택전화번호, 휴대폰번호, 직장주소, 직장전화</p></div>
+            <p class="b">ο 개인정보의 수집 및 이용 목적</p>
+            <div class="t-item"><b>-</b><p>&lt;마케팅 및 광고에의 활용&gt; 신규 서비스(제품) 개발 및 맞춤 서비스 제공, 이벤트 및 참여기회 제공, 광고성 정보 제공, 인구통계학적 특성에 따른 서비스 제공 및 광고 게재, 서비스의 유효성 확인, 접속빈도 파악 또는 회원의 서비스 이용에 대한 통계 등</p></div>
+            <p class="b">ο 개인정보의 보유 및 이용기간</p>
+            <div class="t-item"><b>-</b><p>회원탈퇴 후 5일 또는 동의 철회 시까지 보관됩니다.</p></div>
+            </div>
+            </div>
+            </div>
+            <div class="agree-row">
+              <label><input type="checkbox" /><i></i><span>SMS 및 이메일 수신 동의[선택]</span></label>
             </div>
           </div>
-          <div class="gallery">
-            <img src="img/restaurant02.jpg" alt="레스토랑 전경" />
-            <img src="img/restaurant03.jpg" alt="연회장" />
+
+          <p class="join-confirm">베어크리크 골프클럽 전체약관과 개인정보 수집 및 이용을 확인하였으며, 이에 동의하십니까?</p>
+
+          <div class="join-btns">
+            <a href="#">동의하고 가입</a>
+            <a href="#" class="dark">취소</a>
           </div>
         </div>
-        <div class="right">
-          <div class="restaurant">
-            <h3>레스토랑</h3>
-            <p>
-              신선한 재료, 정성스런 요리가 함께하는
-              <br />
-              품위있는 공간에서의 행복한 시간을
-              <br />
-              느끼실 수 있습니다.
-            </p>
-            <div class="ctrl">
-              <button type="button" class="prev" aria-label="이전"></button>
-              <button type="button" class="next" aria-label="다음"></button>
-            </div>
-          </div>
-        </div>
-      </section>
+      </div>
 
       <!-- FOOTER -->
-      <footer class="footer">
-        <div class="inner">
-          <ul class="links">
-            <li><a href="#">ABOUT</a></li>
-            <li><a href="#">인터넷 회원 약관</a></li>
-            <li><a href="#">이용약관</a></li>
-            <li><a href="#">개인정보 취급 방침</a></li>
-            <li><a href="#">영상정보처리기기 운영·관리 방침</a></li>
-            <li><a href="#">채용안내</a></li>
-            <li><a href="#">원격제어 요청</a></li>
-            <li><a href="#">주요 연락처 상세보기</a></li>
-          </ul>
-          <address>
-            주소 11124 경기도 포천시 화현면 달인동로 35 베어크리크 골프클럽 | 대표이사 류경호
-            <br />
-            고객센터 1899-0115 | 사업자 등록번호 127-81-27642 | 통신판매신고 제2003-00086
-            <br />
-            © BEAR CREEK GOLF CLUB. All rights reserved.
-          </address>
+      <footer class="pv-ft">
+        <div class="links">
+          <a href="#">ABOUT</a>
+          <i></i>
+          <a href="#">인터넷 회원 약관</a>
+          <i></i>
+          <a href="#">이용약관</a>
+          <i></i>
+          <a href="#">개인정보 처리방침</a>
+          <i></i>
+          <a href="#">영상정보처리기기 운영·관리 방침</a>
+          <i></i>
+          <a href="#">채용안내</a>
+          <i></i>
+          <a href="#">원격제어 요청</a>
+          <i></i>
+          <a href="#">주요 연락처 상세보기</a>
         </div>
+        <address>
+          주소 11124 경기도 포천시 화현면 달인동로 35 베어크리크 골프클럽 | 대표이사 류경호 고객센터 1899-0115 | 사업자 등록번호 127-81-27642 | 통신판매신고 제2003-00086 © BEAR CREEK GOLF CLUB. All
+          rights reserved.
+        </address>
       </footer>
     </div>
     <script src="js/scale.js"></script>
+    <script>
+      // 전체 동의 / 개별 동의 연동, 약관 펼침·접기
+      (function () {
+        var list = document.querySelector(".agree-list");
+        var all = list.querySelector(".chk-all");
+        var items = [].slice.call(list.querySelectorAll('input[type="checkbox"]:not(.chk-all)'));
+        all.addEventListener("change", function () {
+          items.forEach(function (c) {
+            c.checked = all.checked;
+          });
+        });
+        items.forEach(function (c) {
+          c.addEventListener("change", function () {
+            all.checked = items.every(function (x) {
+              return x.checked;
+            });
+          });
+        });
+        list.querySelectorAll(".view").forEach(function (b) {
+          var box = b.parentNode.nextElementSibling;
+          b.addEventListener("click", function () {
+            var open = b.getAttribute("aria-expanded") === "true";
+            b.setAttribute("aria-expanded", open ? "false" : "true");
+            b.setAttribute("aria-label", b.getAttribute("aria-label").replace(open ? "접기" : "펼치기", open ? "펼치기" : "접기"));
+            box.hidden = open;
+          });
+        });
+      })();
+    </script>
   </body>
 </html>

@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
 
-    <!-- 메인 비주얼 배경 영상 -->
+    <!-- 메인 비주얼 기본형 슬라이드 배너 (좌우 이동, 자동 재생) -->
     <style type="text/css">
       .visual {
         overflow: hidden;
@@ -19,50 +19,72 @@
       .visual .weather {
         z-index: 3;
       }
-      /* 날씨: 디자인 좌표(818.3px) 대신 가로 정중앙 정렬 */
-      .visual .weather {
-        justify-content: center;
-        padding-left: 0;
-      }
-
-      .mv-video {
+      .mb-slider {
         position: absolute;
         top: 0;
         left: 0;
         width: 100%;
         height: 100%;
+        overflow: hidden;
+      }
+      .mb-track {
+        display: flex;
+        height: 100%;
+        transition: transform 0.8s ease-in-out;
+        -webkit-transition: -webkit-transform 0.8s ease-in-out;
+      }
+      .mb-track.no-anim {
+        transition: none;
+        -webkit-transition: none;
+      }
+      .mb-slide {
+        flex: 0 0 100%;
+        height: 100%;
+      }
+      .mb-slide img {
+        display: block;
+        width: 100%;
+        height: 100%;
         object-fit: cover;
-        z-index: 0;
-      }
-
-      /* 슬로건: 영상 초반에만 노출, 서서히 사라짐 */
-      .visual .slogan {
-        transition: opacity 1s ease;
-        -webkit-transition: opacity 1s ease;
-      }
-      .visual .slogan.is-hide {
-        opacity: 0;
       }
     </style>
-    <!-- <script type="text/javascript">
+    <script type="text/javascript">
       (function () {
-        var SHOW_SEC = 4; // 슬로건 노출 시간(초) - 영상 시작 기준
+        var HOLD = 4000; // 한 장당 노출 시간(ms)
+        var SPEED = 800; // 넘어가는 시간(ms) - CSS transition .8s 와 맞출 것
 
         function init() {
-          var video = document.getElementById("mvVideo");
-          var slogan = document.querySelector(".visual .slogan");
-          if (!video || !slogan) return;
+          var track = document.getElementById("mbTrack");
+          if (!track) return;
+          var slides = track.querySelectorAll(".mb-slide");
+          var total = slides.length;
+          if (total < 2) return;
 
-          // 영상 재생 위치를 보고 0~4초 구간에서만 표시 (반복될 때마다 다시 표시)
-          video.addEventListener("timeupdate", function () {
-            slogan.classList.toggle("is-hide", video.currentTime >= SHOW_SEC);
-          });
+          // 첫 장을 맨 뒤에 복제 → 마지막에서 첫 장으로 자연스럽게 이어짐
+          track.appendChild(slides[0].cloneNode(true));
+
+          var cur = 0;
+          function move(idx, anim) {
+            track.classList.toggle("no-anim", !anim);
+            track.style.transform = "translateX(" + -idx * 100 + "%)";
+          }
+
+          setInterval(function () {
+            cur++;
+            move(cur, true);
+            if (cur === total) {
+              setTimeout(function () {
+                cur = 0;
+                move(0, false);
+              }, SPEED);
+            }
+          }, HOLD + SPEED);
         }
 
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
         else init();
       })();
-    </script> -->
+    </script>
   </head>
   <body>
     <div class="page v2">
@@ -88,10 +110,13 @@
 
       <!-- MAIN VISUAL -->
       <section class="visual">
-        <!-- 소리 없이 자동 재생 + 반복 (muted 가 있어야 브라우저 자동재생 허용) -->
-        <video class="mv-video" id="mvVideo" autoplay muted loop playsinline preload="auto" poster="https://www.bearcreek.co.kr/images/main/Main_PC_260915.jpg">
-          <source src="video/저녁_1080p_루프_웹배너용.mp4" type="video/mp4" />
-        </video>
+        <div class="mb-slider">
+          <div class="mb-track" id="mbTrack">
+            <div class="mb-slide"><img src="https://www.bearcreek.co.kr/images/main/Main_PC_260915.jpg" alt="베어크리크 골프클럽" /></div>
+            <div class="mb-slide"><img src="https://www.bearcreek.co.kr/images/main/Main_PC_260807.jpg" alt="" /></div>
+            <div class="mb-slide"><img src="https://www.bearcreek.co.kr/images/main/Main_PC_261103.jpg" alt="" /></div>
+          </div>
+        </div>
         <div class="slogan">
           <strong>SPECIAL EXPERIENCE</strong>
           <p>Bear Creek Offers The Most Natural and Beautiful Experience</p>

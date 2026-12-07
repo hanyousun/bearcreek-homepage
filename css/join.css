@@ -1,0 +1,339 @@
+@charset "utf-8";
+/* =========================================================
+   회원가입 약관동의 – frame07 / frame08
+   frame07 : 회원가입 약관동의 수정 전 (약관 펼침) - PC (1920)  (Figma 712:3253)
+   frame08 : 회원가입 약관동의 수정 후 (약관 펼침) - PC (1920)  (Figma 712:2758)
+   style.css 리셋 / .page(1920 고정) + privacy.css 의 헤더(.pv-hd)·푸터(.pv-ft) 위에 얹어서 사용
+   ========================================================= */
+
+.join {
+  line-height: 1.2;
+  color: #222;
+}
+
+/* ---------- 서브 비주얼 (110 ~ 480) ---------- */
+.join-visual {
+  height: 370px;
+  background: #052943 var(--join-hero) no-repeat center / 1920px 370px;
+}
+
+/* ---------- 흰 콘텐츠 박스 (330 지점부터 비주얼 위로 겹침) ---------- */
+.join-box {
+  position: relative;
+  width: 1200px;
+  margin: -150px auto 0;
+  padding: 146px 100px var(--box-pb, 180px);
+  background: #fff;
+}
+.join-box .location {
+  position: absolute;
+  right: 0;
+  top: -35px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 19px;
+  color: #fff;
+}
+.join-box .location i {
+  width: 5px;
+  height: 9px;
+  background: var(--join-chevron) no-repeat 0 0 / 5px 9px;
+}
+.join-box .tit-bar {
+  position: absolute;
+  left: 580px;
+  top: 50px;
+  width: 40px;
+  height: 2px;
+  background: #1a1a1a;
+}
+.join-box .join-tit {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 66px;
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 50px;
+  color: #1a1a1a;
+  text-align: center;
+}
+
+/* ---------- 본문 (세로 30px 간격) ---------- */
+.join-body {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* 회원가입 / 회원번호 찾기 / 비밀번호 찾기 탭 */
+.join-tabs {
+  display: flex;
+}
+.join-tabs li {
+  flex: 1;
+}
+.join-tabs a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  border: 1px solid #c8c8c8;
+  border-left: 0;
+  font-size: 18px;
+  color: #222;
+}
+.join-tabs .on a {
+  background: #c99262;
+  border-color: #c99262;
+  color: #fff;
+}
+
+.join-notice {
+  padding-top: 36px;
+  font-size: 16px;
+  color: #000;
+  text-align: center;
+}
+
+/* 약관동의 > 정보입력 > 가입완료 */
+.join-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  padding: 20px;
+  background: #f8f8f8;
+}
+.join-steps li {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 20px;
+  line-height: 40px;
+  color: #666;
+}
+.join-steps li.on {
+  color: #1a1a1a;
+}
+.join-steps li i {
+  width: 40px;
+  height: 40px;
+  background: no-repeat 0 0 / 40px 40px;
+}
+.join-steps .s1 {
+  background-image: var(--join-step-on);
+}
+.join-steps .s2 {
+  background-image: var(--join-step2);
+}
+.join-steps .s3 {
+  background-image: var(--join-step3);
+}
+.join-steps .arr {
+  width: 18px;
+  height: 34px;
+  background: var(--join-step-arrow) no-repeat 0 0 / 18px 34px;
+}
+
+/* ---------- 약관 목록 ---------- */
+.agree-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  height: 48px;
+  padding: 0 40px 0 30px;
+  border: 1px solid #c8c8c8;
+  border-top: 0;
+  background: #fff;
+  font-size: 15px;
+  color: #222;
+}
+.agree-row.all {
+  background: #a7a7a7;
+  border-color: #a7a7a7;
+  color: #fff;
+}
+.agree-row label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+}
+.agree-row input,
+.terms-box.recv input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.agree-row label i {
+  width: 16px;
+  height: 16px;
+  background: var(--join-chk) no-repeat 0 0 / 16px 16px;
+}
+.agree-row.all label i {
+  background-image: var(--join-chk-all);
+}
+.agree-row input:checked + i {
+  background-image: var(--join-chk-on);
+}
+.agree-row input:focus-visible + i {
+  outline: 2px solid #c99262;
+  outline-offset: 2px;
+}
+.agree-row.info .dot {
+  width: 16px;
+  height: 16px;
+  background: var(--join-middot) no-repeat 0 0 / 16px 16px;
+}
+.agree-row.info .tit {
+  flex: 1;
+}
+.agree-row .view {
+  width: 20px;
+  height: 11px;
+  background: var(--join-view) no-repeat 0 0 / 20px 11px;
+  transition: transform 0.2s;
+}
+.agree-row .view[aria-expanded="false"] {
+  transform: rotate(180deg);
+}
+
+/* 약관 본문 박스 (펼침 상태 : 내용 전체 노출) */
+.terms-box {
+  padding: 20px 0 20px 59px;
+  border: 1px solid #c8c8c8;
+  border-top: 0;
+  background: #fff;
+}
+.terms-box[hidden] {
+  display: none;
+}
+.terms {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 815px;
+  font-size: 15px;
+  line-height: 23px;
+  color: #222;
+  overflow-wrap: break-word;
+}
+.terms.no-gap {
+  gap: 0;
+}
+.terms .nw {
+  white-space: nowrap;
+}
+.t-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.terms h4 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 26px;
+}
+.terms .b,
+.t-item b {
+  font-weight: 700;
+}
+.terms .gold,
+.t-item.gold {
+  color: #c99262;
+  font-weight: 700;
+}
+.t-item {
+  display: flex;
+  gap: 5px;
+}
+.t-item b {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.t-item p {
+  flex: 1;
+}
+
+/* 개인정보 수집·이용 표 */
+.t-tbl {
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+}
+.t-tbl th,
+.t-tbl td {
+  padding: 5px 10px;
+  border: 1px solid #c8c8c8;
+  vertical-align: middle;
+}
+.t-tbl th {
+  height: 35px;
+  background: #f6f6f6;
+  font-size: 16px;
+  font-weight: 700;
+}
+.t-tbl td {
+  height: 56px;
+}
+
+/* 수신 동의 (SMS / 이메일) */
+.terms-box.recv {
+  display: flex;
+  height: 48px;
+  padding: 0 0 0 66px; /* 박스 59 + 체크 7 */
+  align-items: center;
+}
+.terms-box.recv label {
+  width: 115px; /* 두 번째 체크 위치 (Figma 7 → 122) */
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.terms-box.recv i {
+  width: 18px;
+  height: 13px;
+  background: var(--join-union) no-repeat 0 0 / 18px 13px;
+}
+.terms-box.recv input:checked + i {
+  filter: brightness(0) saturate(100%) invert(62%) sepia(38%) saturate(500%) hue-rotate(345deg); /* #c99262 계열 */
+}
+
+/* ---------- 확인 문구 + 버튼 ---------- */
+.join-confirm {
+  padding-top: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 25px;
+  color: #1a1a1a;
+  text-align: center;
+}
+.join-btns {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.join-btns a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  height: 50px;
+  background: #c99262;
+  font-size: 18px;
+  color: #fff;
+}
+.join-btns a.dark {
+  background: #555;
+}
+
+/* 푸터 : 박스 아래 여백은 프레임별 변수로 */
+.join .pv-ft {
+  margin-top: var(--ft-mt, 78px);
+}

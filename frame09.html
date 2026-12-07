@@ -9,8 +9,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
 
-    <!-- 메인 비주얼 배경 영상 -->
+    <!-- 메인 비주얼 영상형 슬라이드 -->
     <style type="text/css">
+      /* 감싸는 영역: .visual 이 position:relative + 고정 높이(670px)를 이미 가짐 → overflow 만 추가 */
       .visual {
         overflow: hidden;
         background: #000;
@@ -19,50 +20,127 @@
       .visual .weather {
         z-index: 3;
       }
-      /* 날씨: 디자인 좌표(818.3px) 대신 가로 정중앙 정렬 */
-      .visual .weather {
-        justify-content: center;
-        padding-left: 0;
-      }
-
-      .mv-video {
+      .mv-slides {
         position: absolute;
         top: 0;
         left: 0;
         width: 100%;
         height: 100%;
-        object-fit: cover;
-        z-index: 0;
+        overflow: hidden;
+        background: #000;
       }
-
-      /* 슬로건: 영상 초반에만 노출, 서서히 사라짐 */
-      .visual .slogan {
-        transition: opacity 1s ease;
-        -webkit-transition: opacity 1s ease;
-      }
-      .visual .slogan.is-hide {
+      .mv-slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
         opacity: 0;
+        z-index: 0;
+        transition: opacity 2s ease-in-out;
+        -webkit-transition: opacity 2s ease-in-out;
+      }
+      .mv-slide img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+      }
+      .mv-slide.is-active {
+        opacity: 1;
+        z-index: 2;
+      }
+      .mv-slide.is-prev {
+        opacity: 1;
+        z-index: 1;
+        transition: none;
+        -webkit-transition: none;
+      }
+      .mv-slide.is-zoom img {
+        animation: mvZoom 10s linear forwards;
+        -webkit-animation: mvZoom 10s linear forwards;
+      }
+      @keyframes mvZoom {
+        from {
+          transform: scale(1);
+        }
+        to {
+          transform: scale(1.08);
+        }
+      }
+      @-webkit-keyframes mvZoom {
+        from {
+          -webkit-transform: scale(1);
+        }
+        to {
+          -webkit-transform: scale(1.08);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .mv-slide.is-zoom img {
+          animation: none;
+          -webkit-animation: none;
+        }
       }
     </style>
-    <!-- <script type="text/javascript">
+    <script type="text/javascript">
       (function () {
-        var SHOW_SEC = 4; // 슬로건 노출 시간(초) - 영상 시작 기준
+        var HOLD = 5000; // 한 장당 노출 시간(ms)
+        var FADE = 2000; // 전환 시간(ms) - CSS transition 2s 와 맞출 것
+
+        function startZoom(slide) {
+          slide.classList.remove("is-zoom");
+          void slide.offsetWidth;
+          slide.classList.add("is-zoom");
+        }
 
         function init() {
-          var video = document.getElementById("mvVideo");
-          var slogan = document.querySelector(".visual .slogan");
-          if (!video || !slogan) return;
+          var wrap = document.getElementById("mvSlides");
+          if (!wrap) return;
+          var slides = wrap.querySelectorAll(".mv-slide");
+          if (!slides.length) return;
 
-          // 영상 재생 위치를 보고 0~4초 구간에서만 표시 (반복될 때마다 다시 표시)
-          video.addEventListener("timeupdate", function () {
-            slogan.classList.toggle("is-hide", video.currentTime >= SHOW_SEC);
-          });
+          for (var i = 0; i < slides.length; i++) {
+            var o = slides[i].getAttribute("data-origin");
+            if (o) slides[i].querySelector("img").style.transformOrigin = o;
+          }
+
+          var cur = 0;
+          slides[0].classList.add("is-active");
+          startZoom(slides[0]);
+          if (slides.length < 2) return;
+
+          function next() {
+            var nextIdx = (cur + 1) % slides.length;
+            var img = slides[nextIdx].querySelector("img");
+            if (!img.complete) {
+              img.addEventListener("load", next, { once: true });
+              img.addEventListener("error", next, { once: true });
+              return;
+            }
+            for (var i = 0; i < slides.length; i++) {
+              if (i !== cur && i !== nextIdx) slides[i].classList.remove("is-prev", "is-zoom");
+            }
+            slides[cur].classList.remove("is-active");
+            slides[cur].classList.add("is-prev");
+            var n = slides[nextIdx];
+            n.style.transition = "none";
+            n.classList.remove("is-prev");
+            startZoom(n);
+            n.style.transition = "";
+            n.classList.add("is-active");
+            cur = nextIdx;
+            setTimeout(next, HOLD + FADE);
+          }
+          setTimeout(next, HOLD + FADE);
         }
 
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
         else init();
       })();
-    </script> -->
+    </script>
   </head>
   <body>
     <div class="page v2">
@@ -88,10 +166,11 @@
 
       <!-- MAIN VISUAL -->
       <section class="visual">
-        <!-- 소리 없이 자동 재생 + 반복 (muted 가 있어야 브라우저 자동재생 허용) -->
-        <video class="mv-video" id="mvVideo" autoplay muted loop playsinline preload="auto" poster="https://www.bearcreek.co.kr/images/main/Main_PC_260915.jpg">
-          <source src="video/포천+춘천_1080p.mp4" type="video/mp4" />
-        </video>
+        <div class="mv-slides" id="mvSlides">
+          <div class="mv-slide" data-origin="center"><img src="https://www.bearcreek.co.kr/images/main/Main_PC_260915.jpg" alt="베어크리크 골프클럽" /></div>
+          <div class="mv-slide" data-origin="left center"><img src="https://www.bearcreek.co.kr/images/main/Main_PC_260807.jpg" alt="" /></div>
+          <div class="mv-slide" data-origin="right center"><img src="https://www.bearcreek.co.kr/images/main/Main_PC_261103.jpg" alt="" /></div>
+        </div>
         <div class="slogan">
           <strong>SPECIAL EXPERIENCE</strong>
           <p>Bear Creek Offers The Most Natural and Beautiful Experience</p>
