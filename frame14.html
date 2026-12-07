@@ -101,11 +101,12 @@
       </footer>
     </div>
     <script>
-      // 640 기준 : 창이 640보다 좁으면 비율 축소, 넓으면 640 그대로 가운데 (바깥은 검정)
+      // 디자인은 640 기준, 화면에는 모바일 폭 380 으로 표시 (창이 380보다 좁으면 창 폭에 맞춤, 바깥은 검정)
       (function () {
+        var VIEW = 380; // 모바일 화면 폭(px)
         var page = document.getElementById("page");
         function fit() {
-          page.style.zoom = Math.min(1, document.documentElement.clientWidth / 640);
+          page.style.zoom = Math.min(VIEW, document.documentElement.clientWidth) / 640;
         }
         window.addEventListener("resize", fit);
         fit();
