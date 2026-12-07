@@ -1,0 +1,351 @@
+@charset "utf-8";
+/* =========================================================
+   베어크리크 메인 - MO (640) – frame13 / frame14  (Figma 742:2958)
+   640px 화면을 가운데 두고 바깥은 검정. 창이 640보다 좁으면 js 로 비율 축소.
+   이미지는 css/mo-assets.css 의 --mo-* 변수 사용
+   ========================================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  background: #000;
+}
+body {
+  font-family: "Noto Sans KR", sans-serif;
+  font-weight: 400;
+  color: #222;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul {
+  list-style: none;
+}
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+}
+
+/* ---------- 640 고정 캔버스 ---------- */
+.mo {
+  position: relative;
+  width: 640px;
+  margin: 0 auto;
+  background: #fff;
+  overflow: hidden;
+}
+
+/* ---------- HEADER (비주얼 위에 겹침) ---------- */
+.mo-hd {
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  top: 0;
+  width: 640px;
+  height: 110px;
+  background: #052943;
+}
+.mo-hd .btn-menu {
+  position: absolute;
+  left: 40px;
+  top: 38px;
+  width: 40px;
+  height: 36px;
+  background: var(--mo-menu) no-repeat 0 0 / 40px 36px;
+}
+.mo-hd .logo {
+  position: absolute;
+  left: 177.5px;
+  top: 32px;
+  width: 235px;
+  height: 44.45px;
+  background: var(--mo-logo) no-repeat 0 0 / 100% 100%;
+  font-size: 0;
+}
+.mo-hd .logo a {
+  display: block;
+  height: 100%;
+}
+.mo-hd .login {
+  position: absolute;
+  right: 40px;
+  top: 48px;
+  font-size: 27px;
+  font-weight: 300;
+  line-height: 35.1px;
+  letter-spacing: -1px;
+  color: #fff;
+}
+.mo-hd .checkin {
+  position: absolute;
+  left: 495px;
+  top: 95px;
+  width: 135px;
+  height: 50px;
+  border-radius: 14px;
+  background: #bf8d61;
+  font-size: 27px;
+  font-weight: 300;
+  line-height: 50px;
+  letter-spacing: -1px;
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+}
+.mo-hd .checkin::before {
+  /* 말풍선 꼬리 */
+  content: "";
+  position: absolute;
+  left: 53px;
+  top: -13px;
+  width: 34px;
+  height: 16px;
+  background: var(--mo-tail) no-repeat 0 0 / 34px 16px;
+}
+
+/* ---------- HERO (0 ~ 905, 슬라이드) ---------- */
+.mo-hero {
+  position: relative;
+  height: 905px;
+  overflow: hidden;
+  background: #000;
+}
+.mo-hero .slide {
+  position: absolute;
+  inset: 0;
+  background: no-repeat center / cover;
+}
+/* 모바일 메인 이미지 (사이트 원본) */
+.mo-hero .s1 {
+  background-image: url(https://www.bearcreek.co.kr/Mobile/images/main/Main_M_261124.jpg);
+}
+.mo-hero .s2 {
+  background-image: url(https://www.bearcreek.co.kr/Mobile/images/main/Main_M_260915.jpg);
+}
+.mo-hero .s3 {
+  background-image: url(https://www.bearcreek.co.kr/Mobile/images/main/Main_M_260807.jpg);
+}
+.mo-hero .quick {
+  position: absolute;
+  z-index: 3;
+  left: 72px;
+  top: 714px;
+  display: flex;
+  align-items: center;
+}
+.mo-hero .quick a {
+  width: 245px;
+  height: 122px;
+  padding-top: 31px;
+  border-top: 1px solid #d5d5d5;
+  border-bottom: 1px solid #d5d5d5;
+  font-size: 28px;
+  line-height: 36.4px;
+  color: #fff;
+  text-align: center;
+}
+.mo-hero .quick b {
+  display: block;
+  font-weight: 700;
+}
+.mo-hero .quick i {
+  width: 1px;
+  height: 58px;
+  margin: 0 3px 0 2px; /* 72+245 → 319 구분선 → 323 */
+  background: #d5d5d5;
+}
+
+/* ---------- 공지 배너 (각 455) ---------- */
+.mo-notice li {
+  height: 455px;
+  padding: 114.66px 20px 0;
+  background: no-repeat center / cover;
+  color: #fff;
+  text-align: center;
+}
+.mo-notice .n1 {
+  background-image: var(--mo-notice1);
+}
+.mo-notice .n2 {
+  background-image: var(--mo-notice2);
+}
+.mo-notice .n4 {
+  background-image: var(--mo-notice4);
+}
+.mo-notice strong {
+  display: block;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 46.8px;
+}
+.mo-notice p {
+  margin-top: 14.01px; /* 제목 끝(208.26) → 본문 222.27 */
+  font-size: 28px;
+  line-height: 39.2px;
+}
+
+/* ---------- 멤버십 ---------- */
+.mo-member {
+  height: 536.89px;
+  padding-top: 84.52px;
+  text-align: center;
+}
+.mo-member h2 {
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 44.2px;
+  color: #222;
+}
+.mo-member em {
+  display: block;
+  margin-top: -0.67px;
+  font-style: normal;
+  font-size: 25px;
+  font-weight: 300;
+  line-height: 32.5px;
+  color: #c99262;
+}
+.mo-member p {
+  width: 580px;
+  margin: 20.15px auto 0;
+  font-size: 27px;
+  font-weight: 100;
+  line-height: 35.1px;
+  letter-spacing: -1.5px;
+  color: #222;
+}
+.mo-member .card {
+  display: block;
+  height: 250px;
+  margin-top: 5.99px;
+  background: var(--mo-card) no-repeat 0 0 / 640px 250px;
+}
+
+/* ---------- 갤러리 + 클럽하우스 ---------- */
+.mo-gallery {
+  height: 540px;
+  background: var(--mo-gallery) no-repeat 0 0 / 640px 540px;
+}
+.mo-club {
+  position: relative;
+  display: flex;
+  height: 280px;
+}
+.mo-club .img1 {
+  width: 384px;
+  background: var(--mo-club1) no-repeat 0 0 / 384px 280px;
+}
+.mo-club .img2 {
+  width: 256px;
+  background: var(--mo-club2) no-repeat 0 0 / 256px 280px;
+}
+.mo-club .box {
+  position: absolute;
+  left: 0;
+  top: -246px;
+  width: 384px;
+  height: 247px;
+  padding-top: 34.07px;
+  background: rgba(0, 38, 62, 0.9);
+  color: #fff;
+  text-align: center;
+}
+.mo-club .box::before {
+  /* 타이틀 하단 바 */
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 30px;
+  width: 384px;
+  height: 56.41px;
+  background: var(--mo-club-tit) no-repeat 0 0 / 100% 100%;
+}
+.mo-club h3 {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 36.4px;
+}
+.mo-club p {
+  margin-top: 38.72px;
+  font-size: 25px;
+  font-weight: 100;
+  line-height: 35px;
+}
+.mo-club .arr {
+  position: absolute;
+  top: 20px;
+  width: 60px;
+  height: 60px;
+  background: no-repeat 0 0 / 60px 60px;
+}
+.mo-club .prev {
+  left: 0;
+  background-image: var(--mo-arr-l);
+}
+.mo-club .next {
+  left: 324px;
+  background-image: var(--mo-arr-r);
+}
+
+/* ---------- 예약문의 + 푸터 ---------- */
+.mo-call {
+  display: block;
+  height: 80px;
+  padding-top: 3.82px;
+  background: #052943;
+  font-size: 26px;
+  font-weight: 300;
+  line-height: 80px;
+  letter-spacing: 0.5px;
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+}
+.mo-ft {
+  height: 338.09px;
+  padding-top: 43.42px;
+  background: #f9f9f9;
+  font-weight: 300;
+  text-align: center;
+}
+.mo-ft .links {
+  font-size: 26px;
+  line-height: 46.8px;
+  color: #222;
+}
+.mo-ft .links i {
+  font-style: normal;
+  color: #bbb;
+  white-space: pre;
+}
+.mo-ft .links b {
+  font-weight: 700;
+  color: #000;
+}
+.mo-ft .biz {
+  display: block;
+  width: 260px;
+  height: 46px;
+  margin: 22.57px auto 0;
+  padding: 0 29px 0 0;
+  border: 1px solid #c8c8c8;
+  background: var(--mo-ft-arr) no-repeat 221px 20px / 18px 10px;
+  font-size: 25px;
+  line-height: 44px;
+  color: #999;
+}
+.mo-ft address {
+  margin-top: 58.35px;
+  font-style: normal;
+  font-size: 25px;
+  line-height: 37.5px;
+  color: #222;
+  white-space: pre;
+}

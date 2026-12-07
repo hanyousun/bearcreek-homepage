@@ -163,9 +163,20 @@
   gap: 15px;
   cursor: pointer;
 }
+/* 실제 체크박스는 투명하게 체크 아이콘 자리에 겹쳐 둠
+   (위치를 안 주면 브라우저에 따라 엉뚱한 곳에 놓여 클릭 시 포커스 스크롤로 화면이 튐) */
+.agree-row label,
+.terms-box.recv label {
+  position: relative;
+}
 .agree-row input,
 .terms-box.recv input {
   position: absolute;
+  left: 0;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0;
   opacity: 0;
   pointer-events: none;
 }
