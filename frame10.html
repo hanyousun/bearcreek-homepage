@@ -377,6 +377,15 @@
           if (localStorage.getItem(KEY) === today) return;
         } catch (e) {}
         pop.className += " on";
+
+        // 본문(.page)과 같은 1920px 기준 비율로 팝업 크기 조절
+        function fitPop() {
+          var s = Math.min(1, document.documentElement.clientWidth / 1920);
+          pop.style.transform = "translate(-50%, -50%) scale(" + s + ")";
+        }
+        fitPop();
+        window.addEventListener("resize", fitPop);
+
         document.getElementById("mainPopClose").onclick = function () {
           pop.className = "main-pop";
         };
