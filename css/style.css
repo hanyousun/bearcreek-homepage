@@ -281,7 +281,7 @@ button {
   background-image: url(https://www.bearcreek.co.kr/upload/main_banner_new/Main_20261124165020_off.jpg);
 }
 .notice li:nth-child(2) a {
-  background-image: url(https://www.bearcreek.co.kr/upload/main_banner_new/Main_2026051112389.png);
+  background-image: url(../img/new_year_bg.png);
 }
 .notice li:nth-child(3) a {
   background-image: url(https://www.bearcreek.co.kr/upload/main_banner_new/Main_20260929162623_off.jpg);
@@ -293,7 +293,7 @@ button {
   display: block;
   padding-top: 100px;
   font-size: 24px;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 35px;
 }
 .notice p {
