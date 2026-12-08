@@ -309,8 +309,8 @@
       .main-pop {
         display: none;
         position: fixed;
-        top: 38%;
-        left: 16%;
+        top: 297px;
+        left: 226px;
         z-index: 1000;
         width: 439px;
         transform: translate(-50%, -50%);
@@ -378,9 +378,13 @@
         } catch (e) {}
         pop.className += " on";
 
-        // 본문(.page)과 같은 1920px 기준 비율로 팝업 크기 조절
+        // 본문(.page)과 같은 1920px 기준 비율로 팝업 크기·위치 조절
+        var POP_LEFT = 226; // 1920 화면 기준 팝업 중심 x(px)
+        var POP_TOP = 297; // 1920 화면 기준 팝업 중심 y(px)
         function fitPop() {
-          var s = Math.min(1, document.documentElement.clientWidth / 1920);
+          var s = document.documentElement.clientWidth / 1920;
+          pop.style.left = POP_LEFT * s + "px";
+          pop.style.top = POP_TOP * s + "px";
           pop.style.transform = "translate(-50%, -50%) scale(" + s + ")";
         }
         fitPop();
