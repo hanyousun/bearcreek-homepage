@@ -176,6 +176,9 @@ button {
 .mo-notice .n2 {
   background-image: var(--mo-notice2);
 }
+.mo-notice .n3 {
+  background-image: var(--mo-notice3);
+}
 .mo-notice .n4 {
   background-image: var(--mo-notice4);
 }
