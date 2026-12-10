@@ -132,6 +132,9 @@ button {
 .mo-hero .s3 {
   background-image: url(https://www.bearcreek.co.kr/Mobile/images/main/Main_M_260807.jpg);
 }
+.mo-hero .s4 {
+  background-image: url(../img/main_MO_bg01.jpg);
+}
 .mo-hero .quick {
   position: absolute;
   z-index: 3;
