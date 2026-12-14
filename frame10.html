@@ -6,404 +6,232 @@
     <title>Bear Creek – frame10</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/style.css" />
-
-    <!-- 메인 비주얼 기본형 슬라이드 배너 (좌우 이동, 자동 재생) -->
-    <style type="text/css">
-      .visual {
-        overflow: hidden;
-        background: #000;
-      }
-      .visual .slogan,
-      .visual .weather {
-        z-index: 3;
-      }
-      .mb-slider {
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/mo-assets.css" />
+    <link rel="stylesheet" href="css/mo.css" />
+    <style>
+      /* 메인 비주얼 이미지 슬라이드 : 서서히 겹쳐 바뀌면서 천천히 확대 (frame09 와 같은 방식) */
+      .mo-hero .slides {
         position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
+        inset: 0;
       }
-      .mb-track {
-        display: flex;
-        height: 100%;
-        transition: transform 0.8s ease-in-out;
-        -webkit-transition: -webkit-transform 0.8s ease-in-out;
+      .mo-hero .slide {
+        opacity: 0;
+        z-index: 0;
+        transition: opacity 2s ease-in-out;
       }
-      .mb-track.no-anim {
+      .mo-hero .slide.is-active {
+        opacity: 1;
+        z-index: 2;
+      }
+      .mo-hero .slide.is-prev {
+        opacity: 1;
+        z-index: 1;
         transition: none;
-        -webkit-transition: none;
       }
-      .mb-slide {
-        flex: 0 0 100%;
-        height: 100%;
+      .mo-hero .slide.is-zoom {
+        animation: moZoom 10s linear forwards;
       }
-      .mb-slide img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
+      @keyframes moZoom {
+        from {
+          transform: scale(1);
+        }
+        to {
+          transform: scale(1.08);
+        }
       }
-      /* 신년 인사 배너 글자색 */
-      .notice li:nth-child(2) a {
-        color: #bf8c6b;
+      @media (prefers-reduced-motion: reduce) {
+        .mo-hero .slide.is-zoom {
+          animation: none;
+        }
       }
     </style>
-    <script type="text/javascript">
-      (function () {
-        var HOLD = 4000; // 한 장당 노출 시간(ms)
-        var SPEED = 800; // 넘어가는 시간(ms) - CSS transition .8s 와 맞출 것
-
-        function init() {
-          var track = document.getElementById("mbTrack");
-          if (!track) return;
-          var slides = track.querySelectorAll(".mb-slide");
-          var total = slides.length;
-          if (total < 2) return;
-
-          // 첫 장을 맨 뒤에 복제 → 마지막에서 첫 장으로 자연스럽게 이어짐
-          track.appendChild(slides[0].cloneNode(true));
-
-          var cur = 0;
-          function move(idx, anim) {
-            track.classList.toggle("no-anim", !anim);
-            track.style.transform = "translateX(" + -idx * 100 + "%)";
-          }
-
-          setInterval(function () {
-            cur++;
-            move(cur, true);
-            if (cur === total) {
-              setTimeout(function () {
-                cur = 0;
-                move(0, false);
-              }, SPEED);
-            }
-          }, HOLD + SPEED);
-        }
-
-        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-        else init();
-      })();
-    </script>
   </head>
   <body>
-    <div class="page v2">
-      <!-- HEADER : frame01 (공지사항 메뉴 대신 로그인/회원가입 박스) -->
-      <header class="header">
+    <!-- 베어크리크 메인 - MO (640) (Figma 742:2958) : 이미지 슬라이드 (페이드 + 줌, frame09 방식) -->
+    <div class="mo" id="page">
+      <!-- HEADER -->
+      <header class="mo-hd">
         <button type="button" class="btn-menu" aria-label="전체메뉴"></button>
-        <h1 class="logo">
-          <a href="#"><img src="img/logo.png" alt="BEAR CREEK GOLF CLUB" /></a>
-        </h1>
-        <nav>
-          <ul class="gnb">
-            <li><a href="#">베어크리크 포천</a></li>
-            <li><a href="#">베어크리크 춘천</a></li>
-            <li><a href="#">예약</a></li>
-            <li><a href="#">고객라운지</a></li>
-            <li class="util">
-              <a href="#">로그인</a>
-              <a href="#">회원가입</a>
-            </li>
-          </ul>
-        </nav>
+        <h1 class="logo"><a href="#">BEAR CREEK GOLF CLUB</a></h1>
+        <a href="#" class="login">로그인</a>
+        <a href="#" class="checkin">셀프체크인</a>
       </header>
 
       <!-- MAIN VISUAL -->
-      <section class="visual">
-        <div class="mb-slider">
-          <div class="mb-track" id="mbTrack">
-            <div class="mb-slide"><img src="https://www.bearcreek.co.kr/images/main/Main_PC_260915.jpg" alt="베어크리크 골프클럽" /></div>
-            <div class="mb-slide"><img src="https://www.bearcreek.co.kr/images/main/Main_PC_260807.jpg" alt="" /></div>
-            <div class="mb-slide"><img src="https://www.bearcreek.co.kr/images/main/Main_PC_261103.jpg" alt="" /></div>
-          </div>
+      <section class="mo-hero">
+        <div class="slides" id="moSlides">
+          <div class="slide s1" style="transform-origin: center bottom"></div>
+          <div class="slide s2" style="transform-origin: left center"></div>
+          <div class="slide s3" style="transform-origin: right center"></div>
         </div>
-        <div class="slogan">
-          <strong>SPECIAL EXPERIENCE</strong>
-          <p>Bear Creek Offers The Most Natural and Beautiful Experience</p>
+        <div class="quick">
+          <a href="#">
+            베어크리크 포천
+            <b>예약 바로가기</b>
+          </a>
+          <i></i>
+          <a href="#">
+            베어크리크 춘천
+            <b>예약 바로가기</b>
+          </a>
         </div>
-        <ul class="weather">
-          <li>
-            <a href="#">
-              <img src="img/clear.png" alt="" />
-              <span>포천 13.2℃</span>
-            </a>
-          </li>
-          <li>
-            <a href="#">
-              <img src="img/webcam.png" alt="" />
-              <span>Webcam</span>
-            </a>
-          </li>
-          <li>
-            <a href="#">
-              <img src="img/clear.png" alt="" />
-              <span>춘천 13.9℃</span>
-            </a>
-          </li>
-        </ul>
       </section>
 
-      <!-- 공지 배너 -->
-      <ul class="notice">
-        <li>
-          <a href="#">
-            <strong>
-              베어크리크 춘천
-              <br />
-              2026 스타브랜드 대상 수상
-            </strong>
-            <p>
-              매일경제 주최 2026 스타브랜드 대상
-              <br />
-              퍼블릭 골프클럽 부문에 베어크리크 춘천이
-              <br />
-              6년 연속 대상을 수상하였습니다.
-            </p>
-          </a>
+      <!-- 공지 -->
+      <ul class="mo-notice">
+        <li class="n1">
+          <strong>
+            베어크리크 춘천
+            <br />
+            2026 스타브랜드 대상 수상
+          </strong>
+          <p>
+            매일경제 주최 2026 스타브랜드 대상
+            <br />
+            퍼블릭 골프클럽 부문에 베어크리크 춘천이
+            <br />
+            6년 연속 대상을 수상하였습니다.
+          </p>
         </li>
-        <li>
-          <a href="#">
-            <strong>
-              Happy New Year
-              <br />
-              새해 복 많이 받으세요
-            </strong>
-            <p>
-              2026년 한 해 동안 베어크리크에
-              <br />
-              보내주신 사랑과 성원에 감사드리며,
-              <br />
-              새해에는 더 좋은 모습으로 찾아뵙겠습니다.
-            </p>
-          </a>
+        <li class="n2">
+          <strong style="color: #bf8c6b">
+            Happy New Year
+            <br />
+            새해 복 많이 받으세요
+          </strong>
+          <p style="color: #bf8c6b">
+            2026년 한 해 동안 베어크리크에
+            <br />
+            보내주신 사랑과 성원에 감사드리며,
+            <br />
+            새해에는 더 좋은 모습으로 찾아뵙겠습니다.
+          </p>
         </li>
-        <li>
-          <a href="#">
-            <strong>
-              베어크리크 포천
-              <br />
-              크리크코스를 새롭게 단장합니다.
-            </strong>
-            <p>
-              코스 리뉴얼로 인하여 2026년 11월 16일(월)부터
-              <br />
-              크리크코스 운영이 중단되오니
-              <br />
-              이용에 참고해 주시기 바랍니다.
-              <br />
-              &nbsp;
-              <br />
-              (2027. 06. 오픈 예정)
-            </p>
-          </a>
+        <li class="n3">
+          <strong>
+            베어크리크 포천
+            <br />
+            크리크코스를 새롭게 단장합니다.
+          </strong>
+          <p>
+            코스 리뉴얼로 인하여 2026년 11월 16일(월)부터 크리크코스 운영이 중단되오니
+            <br />
+            이용에 참고해 주시기 바랍니다.
+            <br />
+            <br />
+            (2027. 06. 오픈 예정)
+          </p>
         </li>
-        <li>
-          <a href="#">
-            <strong>
-              베어크리크 2023년도
-              <br />
-              적립분 마일리지 소멸 안내
-            </strong>
-            <p>
-              2023년도 적립된 마일리지가
-              <br />
-              베어크리크 인터넷 회원 약관에 따라
-              <br />
-              2026년 12월 31일 24시 이후
-              <br />
-              일괄 소멸됩니다.
-            </p>
-          </a>
+        <li class="n4">
+          <strong>
+            베어크리크 2023년도
+            <br />
+            적립분 마일리지 소멸 안내
+          </strong>
+          <p>
+            2023년도 적립된 마일리지가
+            <br />
+            베어크리크 인터넷 회원 약관에 따라
+            <br />
+            2026년 12월 31일 24시 이후
+            <br />
+            일괄 소멸됩니다.
+          </p>
         </li>
       </ul>
 
-      <!-- 멤버십 + 레스토랑 -->
-      <section class="cont">
-        <div class="left">
-          <div class="membership">
-            <div class="txt">
-              <h2>베어크리크 멤버십</h2>
-              <em>Bear Creek Membership</em>
-              <p>
-                베어크리크 멤버십에 가입하시면 온라인 예약,
-                <br />
-                마일리지 적립 등 다양한 서비스를 이용하실 수 있습니다.
-                <br />
-                멤버십 회원을 위한 MVP 클럽, 생일할인 등
-                <br />
-                다양한 혜택으로 찾아뵙겠습니다.
-              </p>
-              <a href="#" class="btn">혜택 상세보기</a>
-            </div>
-          </div>
-          <div class="gallery">
-            <img src="img/restaurant02.jpg" alt="레스토랑 전경" />
-            <img src="img/restaurant03.jpg" alt="연회장" />
-          </div>
-        </div>
-        <div class="right">
-          <div class="restaurant">
-            <h3>레스토랑</h3>
-            <p>
-              신선한 재료, 정성스런 요리가 함께하는
-              <br />
-              품위있는 공간에서의 행복한 시간을
-              <br />
-              느끼실 수 있습니다.
-            </p>
-            <div class="ctrl">
-              <button type="button" class="prev" aria-label="이전"></button>
-              <button type="button" class="next" aria-label="다음"></button>
-            </div>
-          </div>
+      <!-- 멤버십 -->
+      <section class="mo-member">
+        <h2>베어크리크 멤버십</h2>
+        <em>Bear Creek Membership</em>
+        <p>
+          베어크리크 멤버십에 가입하시면 그린피 할인,
+          <br />
+          마일리지 적립 등 다양한 서비스를 받으실 수 있습니다.
+        </p>
+        <a href="#" class="card" aria-label="베어크리크 멤버십 카드"></a>
+      </section>
+
+      <!-- 갤러리 + 클럽하우스 -->
+      <div class="mo-gallery" role="img" aria-label="베어크리크 춘천 클럽하우스 로비"></div>
+      <section class="mo-club">
+        <div class="img1"></div>
+        <div class="img2"></div>
+        <div class="box">
+          <button type="button" class="arr prev" aria-label="이전"></button>
+          <button type="button" class="arr next" aria-label="다음"></button>
+          <h3>클럽하우스</h3>
+          <p>
+            미적 우수성과 기능성을
+            <br />
+            모두 갖춘 차별화된 공간이
+            <br />
+            편안함과 쾌적함을 선사합니다.
+          </p>
         </div>
       </section>
 
-      <!-- FOOTER -->
-      <footer class="footer">
-        <div class="inner">
-          <ul class="links">
-            <li><a href="#">ABOUT</a></li>
-            <li><a href="#">인터넷 회원 약관</a></li>
-            <li><a href="#">이용약관</a></li>
-            <li><a href="#">개인정보 취급 방침</a></li>
-            <li><a href="#">영상정보처리기기 운영·관리 방침</a></li>
-            <li><a href="#">채용안내</a></li>
-            <li><a href="#">원격제어 요청</a></li>
-            <li><a href="#">주요 연락처 상세보기</a></li>
-          </ul>
-          <address>
-            주소 11124 경기도 포천시 화현면 달인동로 35 베어크리크 골프클럽 | 대표이사 류경호
-            <br />
-            고객센터 1899-0115 | 사업자 등록번호 127-81-27642 | 통신판매신고 제2003-00086
-            <br />
-            © BEAR CREEK GOLF CLUB. All rights reserved.
-          </address>
-        </div>
+      <!-- 예약문의 + FOOTER -->
+      <a href="tel:1899-0115" class="mo-call">예약문의 1899-0115</a>
+      <footer class="mo-ft">
+        <p class="links">
+          인터넷 회원 약관
+          <i>|</i>
+          <b>이용약관</b>
+          <i>|</i>
+          개인정보처리방침
+          <br />
+          영상정보 처리기기 운영·관리 방침
+          <i>|</i>
+          채용안내
+        </p>
+        <a href="#" class="biz">사업자 정보 보기</a>
+        <address>ⓒ BEAR CREEK GOLF CLUB. All rights reserved.</address>
       </footer>
     </div>
-    <!-- 메인 팝업 (신년 인사) -->
-    <div class="main-pop" id="mainPop">
-      <div class="main-pop-text">
-        <strong style="color: #bf8c6b">
-          Happy New Year
-          <br />
-          새해 복 많이 받으세요
-        </strong>
-        <p style="color: #bf8c6b">
-          2026년 한 해 동안 베어크리크에
-          <br />
-          보내주신 사랑과 성원에 감사드리며,
-          <br />
-          새해에는 더 좋은 모습으로 찾아뵙겠습니다.
-        </p>
-      </div>
-      <img src="img/popup_newyear.svg" alt="Happy New Year 새해 복 많이 받으세요" />
-      <button type="button" class="main-pop-x" id="mainPopClose" aria-label="팝업 닫기"></button>
-    </div>
-    <style type="text/css">
-      .main-pop {
-        display: none;
-        position: fixed;
-        top: 297px;
-        left: 226px;
-        z-index: 1000;
-        width: 439px;
-        transform: translate(-50%, -50%);
-        background: #fff;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
-      }
-      .main-pop-text {
-        position: absolute;
-        top: 60px;
-        left: 50%;
-        transform: translate(-50%);
-        width: 100%;
-      }
-
-      .main-pop-text p {
-        text-align: center;
-        margin-top: 17px;
-      }
-      .main-pop-text strong {
-        display: block;
-        text-align: center;
-        font-size: 25px;
-      }
-      .main-pop.on {
-        display: block;
-      }
-      .main-pop img {
-        display: block;
-        width: 439px;
-        height: 358px;
-      }
-      /* 이미지 우측 상단 X 위 투명 클릭 영역 */
-      .main-pop-x {
-        position: absolute;
-        top: 13px;
-        left: 384px;
-        width: 34px;
-        height: 34px;
-        border: 0;
-        background: none;
-        cursor: pointer;
-      }
-      .main-pop-btn {
-        display: flex;
-        justify-content: space-between;
-        padding: 0 15px;
-        height: 40px;
-        background: #0a293b;
-      }
-      .main-pop-btn button {
-        border: 0;
-        background: none;
-        color: #fff;
-        font-size: 14px;
-        cursor: pointer;
-      }
-    </style>
-    <script type="text/javascript">
+    <script>
+      // 디자인은 640 기준, 화면에는 모바일 폭 380 으로 표시 (창이 380보다 좁으면 창 폭에 맞춤, 바깥은 검정)
       (function () {
-        var pop = document.getElementById("mainPop");
-        var KEY = "hideMainPop";
-        var today = new Date().toDateString();
-        try {
-          if (localStorage.getItem(KEY) === today) return;
-        } catch (e) {}
-        pop.className += " on";
-
-        // 본문(.page)과 같은 1920px 기준 비율로 팝업 크기·위치 조절
-        var POP_LEFT = 226; // 1920 화면 기준 팝업 중심 x(px)
-        var POP_TOP = 297; // 1920 화면 기준 팝업 중심 y(px)
-        function fitPop() {
-          var s = document.documentElement.clientWidth / 1920;
-          pop.style.left = POP_LEFT * s + "px";
-          pop.style.top = POP_TOP * s + "px";
-          pop.style.transform = "translate(-50%, -50%) scale(" + s + ")";
+        var VIEW = 380; // 모바일 화면 폭(px)
+        var page = document.getElementById("page");
+        function fit() {
+          page.style.zoom = Math.min(VIEW, document.documentElement.clientWidth) / 640;
         }
-        fitPop();
-        window.addEventListener("resize", fitPop);
+        window.addEventListener("resize", fit);
+        fit();
+      })();
 
-        document.getElementById("mainPopClose").onclick = function () {
-          pop.className = "main-pop";
-        };
-        var todayBtn = document.getElementById("mainPopToday");
-        if (todayBtn) {
-          todayBtn.onclick = function () {
-            try {
-              localStorage.setItem(KEY, today);
-            } catch (e) {}
-            pop.className = "main-pop";
-          };
+      // 이미지 슬라이드 : 5초 노출 → 2초 동안 겹쳐 바뀜, 노출 중 천천히 확대
+      (function () {
+        var HOLD = 5000,
+          FADE = 2000;
+        var slides = document.querySelectorAll("#moSlides .slide");
+        var cur = 0;
+        function zoom(s) {
+          s.classList.remove("is-zoom");
+          void s.offsetWidth;
+          s.classList.add("is-zoom");
         }
+        slides[0].classList.add("is-active");
+        zoom(slides[0]);
+        function next() {
+          var n = (cur + 1) % slides.length;
+          for (var i = 0; i < slides.length; i++) {
+            if (i !== cur && i !== n) slides[i].classList.remove("is-prev", "is-zoom");
+          }
+          slides[cur].classList.remove("is-active");
+          slides[cur].classList.add("is-prev");
+          slides[n].style.transition = "none";
+          slides[n].classList.remove("is-prev");
+          zoom(slides[n]);
+          slides[n].style.transition = "";
+          slides[n].classList.add("is-active");
+          cur = n;
+          setTimeout(next, HOLD + FADE);
+        }
+        setTimeout(next, HOLD + FADE);
       })();
     </script>
-    <script src="js/scale.js"></script>
   </body>
 </html>
