@@ -127,14 +127,12 @@ button {
   background-image: url(https://www.bearcreek.co.kr/Mobile/images/main/Main_M_261124.jpg);
 }
 .mo-hero .s2 {
-  background-image: url(https://www.bearcreek.co.kr/Mobile/images/main/Main_M_260915.jpg);
-}
-.mo-hero .s3 {
   background-image: url(https://www.bearcreek.co.kr/Mobile/images/main/Main_M_260807.jpg);
 }
-.mo-hero .s4 {
+.mo-hero .s3 {
   background-image: url(../img/main_MO_bg01.jpg);
 }
+
 .mo-hero .quick {
   position: absolute;
   z-index: 3;
