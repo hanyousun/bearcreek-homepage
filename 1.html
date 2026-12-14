@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="modalpop">
+      <div id="pop" class="popupwrap team_data active" style="width: 420px; height: 520px; left: 50%; top: 50%; opacity: 1; margin-top: -240px; margin-left: -190px">
+        <button type="button" class="btn-popclose" onclick="modalHide('team_data')" title="닫기">닫기</button>
+        <h1>회원정보 불러오기</h1>
+        <div class="popcontents">
+          <h2 class="advres-head" style="padding-top: 0; margin-bottom: 0">조편성 자동등록</h2>
+          <p class="txt-guide" style="font-size: 15px">
+            단체에 배정되었던 회원정보를 불러옵니다.
+            <br />
+            회원을 선택 하신 후 등록하기를 누르시면 해당 조에
+            <br />
+            자동으로 편성됩니다.
+          </p>
+          <ul class="memlist">
+            <li>
+              <div class="title">
+                <span class="check" id="spAgree1" data-name="" data-memno="" data-mobile="" onclick="checkTerm(1)">
+                  <input type="checkbox" id="chk_01" name="sAgree1" value="Y" />
+                  <label for="chk_01">비회원</label>
+                </span>
+              </div>
+            </li>
+
+            <li id="team-member-<%=memno %>">
+              <div class="title">
+                <span class="check" id="team_member_<%=cnt %>">
+                  <input
+                    type="checkbox"
+                    id="chkTeamMember<%=cnt %>"
+                    name="chkTeamMember"
+                    value="Y"
+                    data-seq="<%=cnt %>"
+                    data-name="<%=name %>"
+                    data-memno="<%=memno %>"
+                    data-gmemno="<%=gmemno %>"
+                    data-mobile="<%=mobile %>"
+                  />
+                  <label for="chkTeamMember<%=cnt %>">
+                    <%=name %>(<%=memno %>)
+                    <em>|</em>
+                    <%=mobile %>
+                  </label>
+                </span>
+              </div>
+            </li>
+          </ul>
+          <div class="teamLoad">
+            <button type="button" class="btnMD btn-brown" onclick="setCheckedMember()">등록하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
