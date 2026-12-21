@@ -124,13 +124,22 @@ button {
 }
 /* 모바일 메인 이미지 (사이트 원본) */
 .mo-hero .s1 {
-  background-image: url(https://www.bearcreek.co.kr/Mobile/images/main/Main_M_261124.jpg);
+  background-image: url(../img/main_MO_bg01.jpg);
 }
 .mo-hero .s2 {
   background-image: url(https://www.bearcreek.co.kr/Mobile/images/main/Main_M_260807.jpg);
 }
 .mo-hero .s3 {
-  background-image: url(../img/main_MO_bg01.jpg);
+  background-image: url(../img/main_MO_bg04.jpg);
+}
+.mo-hero .s4 {
+  background-image: url(../img//main_MO_bg03.jpg);
+}
+.mo-hero .s5 {
+  background-image: url(../img//main_MO_bg05.jpg);
+}
+.mo-hero .s6 {
+  background-image: url(https://www.bearcreek.co.kr/Mobile/images/main/Main_M_261124.jpg);
 }
 
 .mo-hero .quick {
