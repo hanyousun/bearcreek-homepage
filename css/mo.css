@@ -122,7 +122,7 @@ button {
   inset: 0;
   background: no-repeat center / cover;
 }
-/* 모바일 메인 이미지 (사이트 원본) */
+/* 모바일 메인 이미지 : frame14 용 (frame10 은 html 아래쪽 이미지 목록에서 관리) */
 .mo-hero .s1 {
   background-image: url(../img/main_MO_bg01.jpg);
 }
@@ -131,12 +131,6 @@ button {
 }
 .mo-hero .s3 {
   background-image: url(../img//main_MO_bg03.jpg);
-}
-.mo-hero .s4 {
-  background-image: url(../img//main_MO_bg05.jpg);
-}
-.mo-hero .s5 {
-  background-image: url(https://www.bearcreek.co.kr/Mobile/images/main/Main_M_261124.jpg);
 }
 
 .mo-hero .quick {

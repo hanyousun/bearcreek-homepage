@@ -9,9 +9,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
 
-    <!-- 메인 비주얼 영상형 슬라이드 -->
-    <style type="text/css">
-      /* 감싸는 영역: .visual 이 position:relative + 고정 높이(670px)를 이미 가짐 → overflow 만 추가 */
+    <link rel="stylesheet" href="css/hero-slide.css" />
+    <style>
       .visual {
         overflow: hidden;
         background: #000;
@@ -20,127 +19,7 @@
       .visual .weather {
         z-index: 3;
       }
-      .mv-slides {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-        background: #000;
-      }
-      .mv-slide {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        opacity: 0;
-        z-index: 0;
-        transition: opacity 2s ease-in-out;
-        -webkit-transition: opacity 2s ease-in-out;
-      }
-      .mv-slide img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        backface-visibility: hidden;
-        -webkit-backface-visibility: hidden;
-      }
-      .mv-slide.is-active {
-        opacity: 1;
-        z-index: 2;
-      }
-      .mv-slide.is-prev {
-        opacity: 1;
-        z-index: 1;
-        transition: none;
-        -webkit-transition: none;
-      }
-      .mv-slide.is-zoom img {
-        animation: mvZoom 10s linear forwards;
-        -webkit-animation: mvZoom 10s linear forwards;
-      }
-      @keyframes mvZoom {
-        from {
-          transform: scale(1);
-        }
-        to {
-          transform: scale(1.08);
-        }
-      }
-      @-webkit-keyframes mvZoom {
-        from {
-          -webkit-transform: scale(1);
-        }
-        to {
-          -webkit-transform: scale(1.08);
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .mv-slide.is-zoom img {
-          animation: none;
-          -webkit-animation: none;
-        }
-      }
     </style>
-    <script type="text/javascript">
-      (function () {
-        var HOLD = 5000; // 한 장당 노출 시간(ms)
-        var FADE = 2000; // 전환 시간(ms) - CSS transition 2s 와 맞출 것
-
-        function startZoom(slide) {
-          slide.classList.remove("is-zoom");
-          void slide.offsetWidth;
-          slide.classList.add("is-zoom");
-        }
-
-        function init() {
-          var wrap = document.getElementById("mvSlides");
-          if (!wrap) return;
-          var slides = wrap.querySelectorAll(".mv-slide");
-          if (!slides.length) return;
-
-          for (var i = 0; i < slides.length; i++) {
-            var o = slides[i].getAttribute("data-origin");
-            if (o) slides[i].querySelector("img").style.transformOrigin = o;
-          }
-
-          var cur = 0;
-          slides[0].classList.add("is-active");
-          startZoom(slides[0]);
-          if (slides.length < 2) return;
-
-          function next() {
-            var nextIdx = (cur + 1) % slides.length;
-            var img = slides[nextIdx].querySelector("img");
-            if (!img.complete) {
-              img.addEventListener("load", next, { once: true });
-              img.addEventListener("error", next, { once: true });
-              return;
-            }
-            for (var i = 0; i < slides.length; i++) {
-              if (i !== cur && i !== nextIdx) slides[i].classList.remove("is-prev", "is-zoom");
-            }
-            slides[cur].classList.remove("is-active");
-            slides[cur].classList.add("is-prev");
-            var n = slides[nextIdx];
-            n.style.transition = "none";
-            n.classList.remove("is-prev");
-            startZoom(n);
-            n.style.transition = "";
-            n.classList.add("is-active");
-            cur = nextIdx;
-            setTimeout(next, HOLD + FADE);
-          }
-          setTimeout(next, HOLD + FADE);
-        }
-
-        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-        else init();
-      })();
-    </script>
   </head>
   <body>
     <div class="page v2">
@@ -166,15 +45,7 @@
 
       <!-- MAIN VISUAL -->
       <section class="visual">
-        <div class="mv-slides" id="mvSlides">
-          <!-- <div class="mv-slide" data-origin="center"><img src="https://www.bearcreek.co.kr/images/main/Main_PC_261103.jpg" alt="" /></div>-->
-          <div class="mv-slide" data-origin="center"><img src="./img/main_PC_bg01.jpg" alt="" /></div>
-          <!-- <div class="mv-slide" data-origin="center"><img src="./img/main_PC_bg02.jpg" alt="" /></div> -->
-          <div class="mv-slide" data-origin="center"><img src="./img/main_PC_bg07.jpg" alt="" /></div>
-          <!-- <div class="mv-slide" data-origin="center"><img src="./img/main_PC_bg06.jpg" alt="" /></div> -->
-          <!-- <div class="mv-slide" data-origin="center"><img src="./img/main_PC_bg08.jpg" alt="" /></div> -->
-          <div class="mv-slide" data-origin="center"><img src="https://www.bearcreek.co.kr/images/main/Main_PC_261103.jpg" alt="" /></div>
-        </div>
+        <div class="hs" id="mvSlides"></div>
         <div class="slogan">
           <strong>SPECIAL EXPERIENCE</strong>
           <p>Bear Creek Offers The Most Natural and Beautiful Experience</p>
@@ -344,5 +215,30 @@
       </footer>
     </div>
     <script src="js/scale.js"></script>
+    <script src="js/hero-slide.js"></script>
+    <script src="js/hero-picker.js"></script>
+    <script>
+      // 메인 비주얼 이미지 : 새 이미지는 img 폴더에 넣고 all 에 한 줄 추가하면 선택 패널에 나타남
+      (function () {
+        var all = [
+          "img/main_PC_bg01.jpg",
+          "img/main_PC_bg02.jpg",
+          "img/main_PC_bg04.jpg",
+          "img/main_PC_bg05.webp",
+          "img/main_PC_bg06.jpg",
+          "img/main_PC_bg07.jpg",
+          "img/main_PC_bg08.jpg",
+          "img/bg26121501.jpg",
+          "img/bg26121502.jpg",
+          "img/main_visual.jpg",
+          "https://www.bearcreek.co.kr/images/main/Main_PC_261103.jpg",
+        ];
+        // 처음 보여줄 이미지 (순서대로)
+        var selected = ["img/main_PC_bg01.jpg", "img/main_PC_bg07.jpg", "https://www.bearcreek.co.kr/images/main/Main_PC_261103.jpg"];
+        var slide = HeroSlide(document.getElementById("mvSlides"), selected);
+        // [보고용] 이미지 선택 패널 : 실제 사이트에 넣을 때는 이 줄과 hero-picker.js 를 삭제
+        HeroPicker({ id: "pc", slide: slide, images: all, selected: selected });
+      })();
+    </script>
   </body>
 </html>

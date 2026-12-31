@@ -9,43 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/mo-assets.css" />
     <link rel="stylesheet" href="css/mo.css" />
-    <style>
-      /* 메인 비주얼 이미지 슬라이드 : 서서히 겹쳐 바뀌면서 천천히 확대 (frame09 와 같은 방식) */
-      .mo-hero .slides {
-        position: absolute;
-        inset: 0;
-      }
-      .mo-hero .slide {
-        opacity: 0;
-        z-index: 0;
-        transition: opacity 2s ease-in-out;
-      }
-      .mo-hero .slide.is-active {
-        opacity: 1;
-        z-index: 2;
-      }
-      .mo-hero .slide.is-prev {
-        opacity: 1;
-        z-index: 1;
-        transition: none;
-      }
-      .mo-hero .slide.is-zoom {
-        animation: moZoom 10s linear forwards;
-      }
-      @keyframes moZoom {
-        from {
-          transform: scale(1);
-        }
-        to {
-          transform: scale(1.08);
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .mo-hero .slide.is-zoom {
-          animation: none;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="css/hero-slide.css" />
   </head>
   <body>
     <!-- 베어크리크 메인 - MO (640) (Figma 742:2958) : 이미지 슬라이드 (페이드 + 줌, frame09 방식) -->
@@ -60,13 +24,7 @@
 
       <!-- MAIN VISUAL -->
       <section class="mo-hero">
-        <div class="slides" id="moSlides">
-          <div class="slide s1" style="transform-origin: center bottom"></div>
-          <div class="slide s2" style="transform-origin: left center"></div>
-          <div class="slide s3" style="transform-origin: right center"></div>
-          <div class="slide s4" style="transform-origin: center bottom"></div>
-          <div class="slide s5" style="transform-origin: left center"></div>
-        </div>
+        <div class="hs" id="moSlides"></div>
         <div class="quick">
           <a href="#">
             베어크리크 포천
@@ -205,36 +163,33 @@
         window.addEventListener("resize", fit);
         fit();
       })();
-
-      // 이미지 슬라이드 : 5초 노출 → 2초 동안 겹쳐 바뀜, 노출 중 천천히 확대
+    </script>
+    <script src="js/hero-slide.js"></script>
+    <script src="js/hero-picker.js"></script>
+    <script>
+      // 메인 비주얼 이미지 : 새 이미지는 img 폴더에 넣고 all 에 한 줄 추가하면 선택 패널에 나타남
       (function () {
-        var HOLD = 5000,
-          FADE = 2000;
-        var slides = document.querySelectorAll("#moSlides .slide");
-        var cur = 0;
-        function zoom(s) {
-          s.classList.remove("is-zoom");
-          void s.offsetWidth;
-          s.classList.add("is-zoom");
-        }
-        slides[0].classList.add("is-active");
-        zoom(slides[0]);
-        function next() {
-          var n = (cur + 1) % slides.length;
-          for (var i = 0; i < slides.length; i++) {
-            if (i !== cur && i !== n) slides[i].classList.remove("is-prev", "is-zoom");
-          }
-          slides[cur].classList.remove("is-active");
-          slides[cur].classList.add("is-prev");
-          slides[n].style.transition = "none";
-          slides[n].classList.remove("is-prev");
-          zoom(slides[n]);
-          slides[n].style.transition = "";
-          slides[n].classList.add("is-active");
-          cur = n;
-          setTimeout(next, HOLD + FADE);
-        }
-        setTimeout(next, HOLD + FADE);
+        var all = [
+          "img/main_MO_bg01.jpg",
+          "img/main_MO_bg02.jpg",
+          "img/main_MO_bg03.jpg",
+          "img/main_MO_bg04.jpg",
+          "img/main_MO_bg05.jpg",
+          "img/main_MO_bg06.jpg",
+          "https://www.bearcreek.co.kr/Mobile/images/main/Main_M_260807.jpg",
+          "https://www.bearcreek.co.kr/Mobile/images/main/Main_M_261124.jpg",
+        ];
+        // 처음 보여줄 이미지 (순서대로)
+        var selected = [
+          "img/main_MO_bg01.jpg",
+          "https://www.bearcreek.co.kr/Mobile/images/main/Main_M_260807.jpg",
+          "img/main_MO_bg03.jpg",
+          "img/main_MO_bg05.jpg",
+          "https://www.bearcreek.co.kr/Mobile/images/main/Main_M_261124.jpg",
+        ];
+        var slide = HeroSlide(document.getElementById("moSlides"), selected);
+        // [보고용] 이미지 선택 패널 : 실제 사이트에 넣을 때는 이 줄과 hero-picker.js 를 삭제
+        HeroPicker({ id: "mo", slide: slide, images: all, selected: selected });
       })();
     </script>
   </body>
